@@ -64,22 +64,85 @@
     });
   });
 
-  /* 90 seconds / full brief */
+  /* Folders. The head script already chose open or closed before first paint; this
+     only animates the change. Every path to the content (focus, a contents link, a
+     click anywhere on the folder, simply scrolling to it) opens it, so nothing is
+     ever left shut behind a cover. */
   var root = document.documentElement;
-  var modeBtns = document.querySelectorAll(".mode-btn");
-  function setMode(mode, remember) {
-    root.setAttribute("data-mode", mode);
-    modeBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === mode)); });
-    if (remember) { try { localStorage.setItem("gdn-mode", mode); } catch (e) { /* private mode: just don't remember */ } }
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var folder = document.querySelector(".folder[data-folder]");
+  function openFolder(instant) {
+    if (!folder || folder.classList.contains("is-open") || folder.classList.contains("is-opening")) return;
+    var inside = folder.querySelector(".folder-inside");
+    if (instant || reduceMotion) { folder.classList.add("is-open"); inside.style.height = ""; return; }
+    inside.style.height = inside.getBoundingClientRect().height + "px";
+    folder.classList.add("is-opening");
+    requestAnimationFrame(function () { inside.style.height = inside.scrollHeight + "px"; });
+    // A timer, not transitionend: the transition may never fire (tab in the background,
+    // style changed underneath), and a folder stuck half-open is worse than no animation.
+    setTimeout(function () {
+      folder.classList.remove("is-opening");
+      folder.classList.add("is-open");
+      inside.style.height = "";
+    }, 1000);
   }
-  if (modeBtns.length) {
-    var saved = null;
-    try { saved = localStorage.getItem("gdn-mode"); } catch (e) { saved = null; }
-    if (saved === "quick" || saved === "full") setMode(saved, false);
-    modeBtns.forEach(function (b) {
-      b.addEventListener("click", function () { setMode(b.getAttribute("data-mode"), true); });
+  if (folder) {
+    if (root.getAttribute("data-folder") !== "closed") {
+      folder.classList.add("is-open");
+    } else {
+      var cover = folder.querySelector(".cover");
+      var fitCover = function () { folder.style.setProperty("--cover-h", cover.offsetHeight + "px"); };
+      fitCover();
+      window.addEventListener("resize", fitCover);
+      // The cover is inert, so clicks land on the folder beneath it.
+      folder.addEventListener("click", function (e) {
+        if (folder.classList.contains("is-open")) return;
+        e.preventDefault();
+        openFolder(false);
+      });
+      folder.addEventListener("focusin", function () { openFolder(true); });
+      document.querySelectorAll('.toc a[href^="#"], a[href="#file"]').forEach(function (a) {
+        a.addEventListener("click", function () { openFolder(true); });
+      });
+      // Opens once a good share of the screen is folder. Measured directly on load and on
+      // every scroll, not with IntersectionObserver thresholds: those are fractions of the
+      // folder, and a closed folder on a phone is taller than three screens, so it sat
+      // between thresholds and never opened. A layout shift after load (fonts) could also
+      // leave it there with no further callback.
+      var pending = false, armed = true;
+      var check = function () {
+        pending = false;
+        if (!armed) return;
+        var r = folder.getBoundingClientRect();
+        var shown = Math.min(window.innerHeight, r.bottom) - Math.max(0, r.top);
+        if (shown >= Math.min(r.height, window.innerHeight) * 0.3) {
+          armed = false;
+          window.removeEventListener("scroll", onScrollCheck);
+          // A beat with the cover shut, so the reader sees it is a folder.
+          setTimeout(function () { openFolder(false); }, 550);
+        }
+      };
+      var onScrollCheck = function () { if (!pending) { pending = true; requestAnimationFrame(check); } };
+      window.addEventListener("scroll", onScrollCheck, { passive: true });
+      window.addEventListener("load", check);
+      check();
+    }
+  }
+
+  /* Closed case files elsewhere (front page, next in the drawer): the cover swings open
+     onto the sheet beneath, then the brief loads with its folder already open. A
+     modified click (new tab, etc.) or reduced motion just follows the link. */
+  document.querySelectorAll("[data-case] [data-open-folder]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      if (reduceMotion || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var kase = link.closest("[data-case]");
+      var href = link.getAttribute("href");
+      e.preventDefault();
+      kase.classList.add("is-opening");
+      try { sessionStorage.setItem("gdn-opened", new URL(href, location.href).pathname); } catch (err) { /* opens with its own swing instead */ }
+      setTimeout(function () { location.href = href; }, 720);
     });
-  }
+  });
 
   /* Video desk: a facade until the reader presses play, so YouTube gets no request
      (and sets nothing) for readers who never watch. */

@@ -37,3 +37,12 @@ test("text before the first heading is never shown in quick mode", () => {
   const out = sectionize("<p>preamble</p>" + memo, ["bottom-line-up-front"]);
   assert.match(out, /^<div class="memo-sec" data-quick="no"><p>preamble<\/p>/);
 });
+
+test("memoSections returns one sheet per section, flagged for 90-second mode", async () => {
+  const { memoSections } = await import("../../lib/memo.js");
+  const sheets = memoSections(memo, ["key-findings"]);
+  assert.deepEqual(sheets.map((s) => [s.id, s.quick]), [
+    ["bottom-line-up-front", false], ["key-findings", true], ["background", false]]);
+  // The pull quote travels with Key findings, as in sectionize().
+  assert.match(sheets[1].html, /md-pull/);
+});

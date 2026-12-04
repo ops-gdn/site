@@ -27,6 +27,21 @@
 {#- Preload only the two faces every page paints above the fold; the rest load on demand. #}
 <link rel="preload" href="/assets/fonts/libre-franklin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Decided before first paint, so a brief's folder never flashes or jumps: it starts
+   closed (and swings open) only on a plain visit with motion allowed. Open at once for
+   reduced motion, for a link straight to a section (the browser must be able to scroll
+   to it), and when the reader arrives from a cover that already swung open. Any
+   failure leaves it open: closed is decoration, open is the content. */
+(function () {
+  var d = document.documentElement, state = "open";
+  try {
+    if (sessionStorage.getItem("gdn-opened") === location.pathname) sessionStorage.removeItem("gdn-opened");
+    else if (!matchMedia("(prefers-reduced-motion: reduce)").matches && (!location.hash || location.hash === "#folder")) state = "closed";
+  } catch (e) { state = "open"; }
+  d.setAttribute("data-folder", state);
+})();
+</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body class="{{ bodyClass }}">

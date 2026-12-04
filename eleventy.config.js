@@ -5,7 +5,7 @@ import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import markdownItContainer from "markdown-it-container";
 import Image from "@11ty/eleventy-img";
-import { headings, sectionize } from "./lib/memo.js";
+import { headings, memoSections, sectionize } from "./lib/memo.js";
 
 const SITE_URL = "https://dev.ops.gdn";
 
@@ -100,6 +100,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("headings", headings);
   eleventyConfig.addFilter("sectionize", sectionize);
+  eleventyConfig.addFilter("memoSections", memoSections);
   eleventyConfig.addFilter("readingMinutes", (text) => Math.max(1, Math.round(String(text).split(/\s+/).length / 230)));
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("stripTags", (s) => String(s ?? "").replace(/<[^>]+>/g, ""));

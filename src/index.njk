@@ -9,33 +9,20 @@ bodyClass: home
 <div class="garden garden-hero">
   {% gardenBg true %}
   <div class="wrap">
-    <article class="case" aria-labelledby="case-h">
+    {#- Pressing "Open the folder" swings this cover open onto the sheet beneath, then
+        carries on to the brief, where the folder is already open. -#}
+    <article class="case" data-case aria-label="Latest brief">
       <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ no }}</span><span class="tab-sub">{{ latest.data.venue | upper }}</span></div>
-      <div class="folder-back case-front">
-        <span class="case-label">Case file · {{ site.host }}</span>
-        <p class="case-meta">Latest brief · Brief {{ no }} · {{ latest.data.date | shortDate }} · {{ latest.data.topic }}</p>
-        <h1 class="case-head" id="case-h"><a class="headline-link" href="{{ latest.url }}">{{ latest.data.headline }} <em>{{ latest.data.headline_em }}</em></a></h1>
-        <p class="case-dek">{{ latest.data.dek | md | safe }}</p>
-        <div class="case-grid{% if not latest.data.cartoon %} no-art{% endif %}">
-          {%- if latest.data.cartoon %}
-          <figure class="case-print">
-            <span class="clip" aria-hidden="true"></span>
-            <a href="{{ latest.url }}" aria-label="Read Brief {{ no }}">{% image "/briefs/" + latest.fileSlug + "/" + latest.data.cartoon.src, latest.data.cartoon.alt, "(min-width: 920px) 560px, 90vw", "", true %}</a>
-            <figcaption>{{ latest.data.cartoon.caption | md | safe }}</figcaption>
-          </figure>
-          {%- endif %}
-          <aside class="slip" aria-label="Bottom line up front">
-            <h2>Bottom line</h2>
-            {%- for p in latest.data.bluf %}
-            <p>{{ p | md | safe }}</p>
-            {%- endfor %}
-          </aside>
+      <div class="case-under" aria-hidden="true">
+        <div class="sheet sheet-peek">
+          <p class="memo-title">Briefing memorandum</p>
+          <p class="peek-head">{{ latest.data.headline }} <em>{{ latest.data.headline_em }}</em></p>
+          <p class="peek-sub">{{ latest.data.subject }}</p>
         </div>
-        <div class="case-actions">
-          <a class="btn case-btn" href="{{ latest.url }}#folder">Open the folder →</a>
-          <a class="case-link" href="{{ latest.url }}#snark">Straight to the snark</a>
-        </div>
-        <span class="coffee" aria-hidden="true"></span>
+      </div>
+      <div class="cover-swing" id="case-h-wrap">
+        {%- set cb = latest %}{% set coverTag = "h1" %}{% set coverMeta = "Latest brief" %}{% set coverHref = latest.url + "#folder" %}{% set coverEager = true %}
+        {% include "partials/case-cover.njk" %}
       </div>
     </article>
   </div>

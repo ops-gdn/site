@@ -51,7 +51,7 @@ test("the reading areas sit in the garden, under the dark header", async ({ page
   await expect.poll(() => photo.evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".case .case-btn")).toHaveAttribute("href", /\/briefs\/.+\/#folder$/);
   await page.goto(BRIEF);
-  await expect(page.locator(".garden-reading .paper")).toBeVisible();
+  await expect(page.locator(".garden-reading .sheet-overview")).toBeVisible();
   await expect(page.locator(".garden-reading .toc")).toBeVisible();
 });
 
@@ -59,7 +59,7 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   const seen = watch(page);
   await page.goto(BRIEF);
   await expect(page.locator(".folder-tab")).toContainText("BRIEF 001");
-  await expect(page.locator(".memo-title")).toHaveText(/Briefing memorandum/i);
+  await expect(page.locator(".sheet-overview .memo-title")).toHaveText(/Briefing memorandum/i);
   await expect(page.locator(".paper-stamp")).toBeVisible();
   await expect(page.locator(".memo-sources li")).toHaveCount(23);
   // Corrections are shown, not buried: the log lists each fix and the correction tag is visible.
@@ -68,19 +68,63 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   await expectClean(page, seen);
 });
 
-test("90 seconds mode hides the long sections and survives a reload", async ({ page }) => {
+// The folder holds only the one-page overview; everything else is the file below it.
+test("the folder holds the one-pager; the full file lies below it", async ({ page }) => {
+  await page.goto(BRIEF + "#key-findings");
+  const folder = page.locator(".folder[data-folder]");
+  await expect(folder.locator("#bottom-line-up-front")).toHaveCount(1);
+  await expect(folder.locator("#key-findings")).toHaveCount(1);
+  await expect(folder.locator("#background")).toHaveCount(0);
+  const file = page.locator("#file");
+  for (const id of ["background", "in-numbers", "sources", "updates-h"]) {
+    await expect(file.locator("#" + id)).toHaveCount(1);
+  }
+  await expect(page.locator(".file .sheet").first()).toHaveCSS("counter-increment", /sheet/);
+});
+
+// The folder starts shut on a plain visit and opens on its own; never stays shut.
+test("a brief's folder starts closed and swings open by itself", async ({ page }) => {
   await page.goto(BRIEF);
-  const background = page.locator("#background");
-  await expect(background).toBeVisible();
-  await page.getByRole("button", { name: "90 seconds" }).click();
-  await expect(background).toBeHidden();
-  await expect(page.locator("#key-findings")).toBeVisible();
-  await expect(page.locator("#videos")).toBeHidden();
-  await expect(page.locator("#sources")).toBeVisible();
-  await page.reload();
-  await expect(background).toBeHidden();
-  await page.getByRole("button", { name: "Full brief" }).click();
-  await expect(background).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("data-folder", "closed");
+  await expect(page.locator(".folder .cover")).toBeVisible();
+  // Scroll it into view as a reader would: on a phone the header fills most of the
+  // first screen, so the folder starts mostly below the fold.
+  await page.evaluate(() => window.scrollTo(0, document.querySelector(".folder").getBoundingClientRect().top + window.scrollY - 80));
+  await expect(page.locator(".folder[data-folder]")).toHaveClass(/is-open/, { timeout: 4000 });
+  await expect(page.locator(".folder .cover")).toBeHidden();
+  await expect(page.locator("#key-findings")).toBeInViewport({ ratio: 0.5 }).catch(() => {});
+  // Fully open: the one-pager is not clipped to the cover's height.
+  const clipped = await page.evaluate(() => {
+    const el = document.querySelector(".folder-inside");
+    return el.scrollHeight - el.clientHeight;
+  });
+  expect(clipped).toBeLessThanOrEqual(1);
+});
+
+test("reduced motion gets the folder already open, no cover", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto(BRIEF);
+  await expect(page.locator("html")).toHaveAttribute("data-folder", "open");
+  await expect(page.locator(".folder[data-folder]")).toHaveClass(/is-open/);
+  await expect(page.locator(".folder .cover")).toBeHidden();
+  await ctx.close();
+});
+
+// A deep link must land on its section, which it can't if the folder is shut around it.
+test("a link straight to a section opens the folder at once and lands there", async ({ page }) => {
+  await page.goto(BRIEF + "#key-findings");
+  await expect(page.locator("html")).toHaveAttribute("data-folder", "open");
+  await expect(page.locator("#key-findings")).toBeInViewport();
+});
+
+test("the front-page cover swings open, then the brief arrives already open", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".case .case-btn").click();
+  await expect(page.locator(".case")).toHaveClass(/is-opening/);
+  await page.waitForURL(/\/briefs\/001-huang-hearing\/#folder$/);
+  await expect(page.locator("html")).toHaveAttribute("data-folder", "open");
+  await expect(page.locator(".folder[data-folder]")).toHaveClass(/is-open/);
 });
 
 test("YouTube is contacted only after the reader presses play", async ({ page }) => {

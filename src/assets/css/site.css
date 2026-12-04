@@ -255,12 +255,6 @@ nav.sections a[aria-current="page"]{color:var(--green)}
 .h-anchor{opacity:0; margin-left:.4em; text-decoration:none; font-weight:400; color:inherit}
 h2:hover > .h-anchor, h3:hover > .h-anchor, .h-anchor:focus{opacity:.55}
 
-/* Reading-length toggle */
-.mode{margin-left:auto; display:inline-flex; border:2px solid var(--green)}
-.mode-btn{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; background:transparent; color:var(--green); border:0; padding:8px 14px; cursor:pointer}
-.mode-btn[aria-pressed="true"]{background:var(--green); color:#04140a}
-html[data-mode="quick"] .full-only,
-html[data-mode="quick"] .memo-sec[data-quick="no"]{display:none}
 
 /* ---------- the folder ----------
    Worn manila, built from CSS + inline SVG noise so it costs no image requests.
@@ -424,7 +418,7 @@ ol.tl{list-style:none; padding:0; margin:0 0 0 8px}
 @media print{
   :root{--soil:#fff}
   body{background:#fff; color:#000; font-size:11pt}
-  .strip, header.mast, footer.site, .progress, .front, .band, .toc, #videos, #watch, #snark, .brief-pager, .mode, .folder-tab, .coffee, .clip, .skip, .h-anchor{display:none !important}
+  .strip, header.mast, footer.site, .progress, .front, .band, .toc, #videos, #watch, #snark, .brief-pager, .folder-tab, .coffee, .clip, .skip, .h-anchor{display:none !important}
   .block{padding:0}
   .sec-head{display:none}
   .folder{margin:0; box-shadow:none}
@@ -492,3 +486,131 @@ ol.tl{list-style:none; padding:0; margin:0 0 0 8px}
 .case-link{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; color:#1f3d22; padding:10px 0}
 .case .coffee{top:auto; bottom:6%; right:clamp(-30px,-2vw,-10px)}
 @media (max-width:620px){ .case-print, .slip{transform:none} }
+
+/* ---------- moving through the folders ---------- */
+/* Page-to-page: a soft cross-fade, so opening a folder on the front page and landing
+   in the brief reads as one movement. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* The brief's folder opens straight under the header. */
+.garden-reading{padding-top:clamp(40px,5vw,70px)}
+.garden-reading .folder{margin-top:44px}
+.toc-actions{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.toc-actions .btn{font-size:.74rem; padding:8px 11px; min-height:40px}
+.toc-actions .copied{flex-basis:100%}
+
+/* Closed: the folder is the height of its cover, which lies on top of the sheets.
+   Only when the head script chose "closed" — no JS, no closed state. */
+.folder .cover{display:none}
+html[data-folder="closed"] .folder:not(.is-open) .cover{display:block; position:absolute; z-index:6; left:0; right:0; top:0}
+html[data-folder="closed"] .folder:not(.is-open) .folder-inside{height:var(--cover-h, 80vh)}
+html[data-folder="closed"] .folder:not(.is-open){cursor:pointer}
+.folder-inside{transition:height .95s cubic-bezier(.45,.05,.25,1)}
+
+/* The swing: the cover turns on its left edge like the front of a real folder. Its
+   inside face is plain manila; it fades as it passes the edge of the folder. */
+.cover-swing{position:relative; transform-origin:left center; transform-style:preserve-3d;
+  transition:transform .95s cubic-bezier(.45,.05,.25,1), opacity .3s ease .62s}
+.cover-swing > .case-front{backface-visibility:hidden; -webkit-backface-visibility:hidden}
+.cover-swing::after{content:""; position:absolute; inset:0; transform:rotateY(180deg); backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  background:var(--grain-light), linear-gradient(160deg, #e9d3a1, #dcc08a); box-shadow:inset 0 0 50px rgba(95,60,18,.25); border-radius:4px 10px 6px 3px}
+.is-opening .cover-swing, .case.is-opening .cover-swing{transform:perspective(2600px) rotateY(-168deg); opacity:0}
+.is-opening .cover-swing .coffee{display:none}
+
+/* Front page and "next in the drawer": a sheet waits under the cover. */
+.case-under{position:absolute; inset:0; z-index:0; border-radius:4px 10px 6px 3px; padding:clamp(18px,4vw,40px);
+  background:var(--grain-light), linear-gradient(160deg, #e9d3a1, #d9bb80); box-shadow:inset 0 0 60px rgba(95,60,18,.3)}
+.case .cover-swing{z-index:2}
+.sheet-peek{background:var(--grain), #f8f4e8; color:var(--paper-ink); padding:clamp(20px,4vw,48px); box-shadow:0 3px 10px rgba(60,40,10,.25); height:100%; overflow:hidden}
+.peek-head{font-weight:900; font-size:clamp(1.6rem,4vw,2.6rem); line-height:1.05; margin:14px 0 10px; color:#111}
+.peek-head em{font-style:normal; color:#17552c}
+.peek-sub{color:var(--paper-ink-2); max-width:60ch}
+
+/* ---------- the sheets ----------
+   One loose sheet per section, each a touch off-square like paper that has been
+   handled. Numbered by CSS counter against the total the template sets. */
+.folder-inside{padding:clamp(22px,3.5vw,46px) clamp(10px,3vw,40px) clamp(30px,4vw,56px)}
+.sheets{display:grid; gap:clamp(18px,2.6vw,30px); counter-reset:sheet}
+.sheet{position:relative; z-index:2; counter-increment:sheet; color:var(--paper-ink);
+  background:var(--grain), linear-gradient(180deg, #faf6ec, var(--paper) 55%, #efe7d4);
+  padding:clamp(24px,4.5vw,56px) clamp(18px,4.5vw,60px) clamp(22px,4vw,46px);
+  box-shadow:0 1px 1px rgba(0,0,0,.12), 0 6px 16px rgba(60,40,10,.26), inset 0 0 40px rgba(170,140,80,.12);
+  transform:translateX(var(--shift,0px)) rotate(var(--tilt,0deg))}
+.sheet:nth-child(3n+1){--tilt:-.3deg; --shift:-3px}
+.sheet:nth-child(3n+2){--tilt:.22deg; --shift:4px}
+.sheet:nth-child(3n){--tilt:-.12deg; --shift:1px}
+.sheet::after{content:"SHEET " counter(sheet) " / " var(--total-sheets, ""); position:absolute; top:12px; right:16px;
+  font-family:"IBM Plex Mono",monospace; font-size:.64rem; letter-spacing:.12em; color:rgba(31,28,22,.5)}
+.sheet a{color:#14532d}
+.sheet ::selection{background:#e8d27a; color:var(--paper-ink)}
+.sheet > h2:first-child, .sheet.memo-sec > h2:first-child{margin-top:0; border-top:0; padding-top:0}
+.sheet h2{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.92rem; letter-spacing:.14em; text-transform:uppercase; margin:28px 0 12px; color:var(--paper-ink); scroll-margin-top:24px}
+.sheet .memo-foot{margin-top:26px}
+
+/* Thumbing: each sheet lifts and settles as it comes up, where the browser can tie an
+   animation to scrolling. Text opacity is never animated, so nothing is ever unreadable. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet{animation:sheet-settle linear both; animation-timeline:view(); animation-range:entry 0% entry 60%}
+    @keyframes sheet-settle{
+      from{transform:translateX(var(--shift,0px)) translateY(54px) rotate(calc(var(--tilt,0deg) * 5));
+        box-shadow:0 2px 2px rgba(0,0,0,.1), 0 26px 40px rgba(60,40,10,.32)}
+      to{transform:translateX(var(--shift,0px)) rotate(var(--tilt,0deg))}
+    }
+  }
+}
+
+/* The title sheet: the headline, the cartoon print, the memo header. */
+.sheet-title .memo-title{margin:0 0 12px}
+.sheet-head{font-weight:900; font-size:clamp(2rem,5.2vw,3.6rem); line-height:1.02; letter-spacing:-.02em; margin:0 0 14px; max-width:17ch; color:#111; padding-right:96px}
+.sheet-head em{font-style:normal; color:#17552c}
+.sheet-dek{font-size:clamp(1.02rem,2vw,1.15rem); line-height:1.55; color:#2a261c; max-width:62ch; margin:0 0 22px}
+.sheet-dek strong{color:#000}
+.sheet-print{max-width:620px; margin:6px 0 24px}
+.sheet-title .memo-head, .sheet-overview .memo-head{display:grid; grid-template-columns:max-content 1fr; gap:4px 16px; margin:0; padding-top:16px; border-top:2px solid var(--paper-ink); font-size:.95rem}
+@media (max-width:560px){ .sheet-head{padding-right:0} .sheet-title .memo-head, .sheet-overview .memo-head{grid-template-columns:1fr} }
+
+/* The numbers, typed onto their own sheet. */
+.sheet-numbers .nums{display:grid; grid-template-columns:minmax(0,1fr); gap:20px 28px}
+@media (min-width:640px){ .sheet-numbers .nums{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.sheet-numbers .num{border-top:1.5px solid rgba(31,28,22,.5); padding-top:10px}
+.sheet-numbers .num .big{color:#111; font-size:clamp(1.7rem,3.6vw,2.4rem)}
+.sheet-numbers .num .big .accent{color:#17552c}
+.sheet-numbers .num p{color:var(--paper-ink-2); font-size:.93rem}
+.sheet-numbers .num p b{color:#000}
+
+/* ---------- next in the drawer ---------- */
+.garden-next{padding:clamp(50px,7vw,90px) 0 clamp(60px,8vw,110px)}
+.next-label{display:inline-block; margin:0 0 50px; background:rgba(7,10,7,.82); color:var(--green); border:1px solid var(--line-strong);
+  font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:8px 14px}
+.case-small{max-width:820px}
+.case-small .case-head{font-size:clamp(1.8rem,4.4vw,3rem)}
+.drawer-end{background:rgba(7,10,7,.84); border:1px solid var(--line-strong); padding:20px 22px; max-width:640px; color:var(--ink-2)}
+.drawer-end p{margin:0 0 8px}
+.slip-h{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; margin:0 0 10px; padding-bottom:8px; border-bottom:1.5px solid var(--paper-ink)}
+
+@media print{
+  .cover, .case-under, .garden-next, .toc{display:none !important}
+  .sheet{transform:none !important; animation:none !important; box-shadow:none; background:#fff; break-inside:auto}
+  .sheet::after{content:none}
+  .folder-inside{height:auto !important}
+}
+
+/* ---------- one-pager in the folder, the full file below ---------- */
+/* The sheets sit a little off-square; clip sideways so a tilt can never widen the page
+   (it gave phones a 7px horizontal scroll). overflow-x:clip, not hidden: no scroll box. */
+.reading{min-width:0; overflow-x:clip}
+/* On one column, the reading comes first and the contents panel follows it. */
+@media (max-width:959px){ .folder-grid .toc{order:2} }
+.sheet-overview .memo-head{margin-bottom:22px}
+.sheet-overview .memo-sec + .memo-sec{margin-top:6px}
+.sheet-overview::after{content:"ONE-PAGE OVERVIEW"}
+.overview-more{margin:22px 0 0; padding-top:14px; border-top:1px dashed rgba(31,28,22,.35); font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.82rem}
+.file{margin-top:clamp(56px,8vw,96px); scroll-margin-top:20px}
+.file-label{display:inline-block; margin:0 0 26px; background:rgba(7,10,7,.82); color:var(--green); border:1px solid var(--line-strong);
+  font-family:"IBM Plex Mono",monospace; font-size:.8rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:8px 14px}
+.file .sheets{counter-reset:sheet}
+.sheet-exhibit img{display:block; width:100%; height:auto; margin:6px 0 12px}
+.sheet-exhibit figcaption{font-family:"IBM Plex Mono",monospace; font-size:.76rem; line-height:1.55; color:#3a3428}
+.sheet-exhibit{margin:0}

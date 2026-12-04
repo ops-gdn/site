@@ -6,104 +6,98 @@ bodyClass: brief-page
 {%- set briefList = collections.briefs %}
 {%- set mins = content | stripTags | readingMinutes %}
 {%- set pendingLinks = sources | rejectattr("url") | length %}
+{%- set secs = content | memoSections(quickSections) %}
+{%- set overviewSecs = secs | selectattr("quick") %}
+{%- set fileSecs = secs | rejectattr("quick") %}
+{%- set hasNumbers = numbers and numbers.length %}
+{%- set fileSheets = 2 + fileSecs.length + (1 if hasNumbers else 0) + (1 if cartoon else 0) %}
 <article class="brief-wrap" data-brief="{{ no }}">
-  <div class="front wrap">
-    <div class="kicker">
-      <span class="stamp">{{ stamp }}</span>
-      <span><span class="prompt">$</span> ./brief-{{ no }} --public-record · {{ venue }} · {{ date | shortDate }} · {{ topic }}</span>
-    </div>
-    <h1 class="headline">{{ headline }} <em>{{ headline_em }}</em></h1>
-    <p class="dek">{{ dek | md | safe }}</p>
-
-    <div class="hero-grid">
-      <figure class="cartoon">
-        <div class="frame">{% image cartoon.src, cartoon.alt, "(min-width: 920px) 700px, 100vw", "", true %}</div>
-        <figcaption>{{ cartoon.caption | md | safe }}</figcaption>
-      </figure>
-
-      <aside class="bluf" aria-label="Bottom line up front">
-        <div class="termbar"><span class="d"></span><span class="d"></span><span class="d g"></span><span>gardener@garden: ~/briefs/{{ no }} — bluf</span></div>
-        <div class="body">
-          <h2>$ cat brief-{{ no }} --bluf</h2>
-          {%- for p in bluf %}
-          <p>{{ p | md | safe }}</p>
-          {%- endfor %}
-          <div class="actions">
-            <a class="btn" href="#folder">Open the folder ↓</a>
-            <button class="btn ghost" type="button" data-copy="BLUF — {{ site.name }} ({{ site.host }}), Brief {{ no }}, {{ date | shortDate }}: {{ bluf_copy | trim }} {{ page.url | absUrl }}">Copy the BLUF</button>
-            <button class="btn ghost" type="button" data-share="{{ page.url | absUrl }}" data-share-title="Brief {{ no }} — {{ headline }} {{ headline_em }}">Share</button>
-            <span class="copied" role="status" aria-live="polite"></span>
-          </div>
-          <p class="readtime mono">// {{ mins }} min full read · 90 seconds if you stop at the findings</p>
-        </div>
-      </aside>
-    </div>
-  </div>
-
-  <div class="band">
-    <div class="wrap">
-      <h2>// The case, in numbers — all from public reporting &amp; testimony</h2>
-      <div class="nums">
-        {%- for n in numbers %}
-        <div class="num">
-          <span class="big">{{ n.big }}{% if n.accent %}<span class="accent">{{ n.accent }}</span>{% endif %}</span>
-          <p><b>{{ n.label }}</b> {{ n.text | md | safe }}</p>
-        </div>
-        {%- endfor %}
-      </div>
-    </div>
-  </div>
-
-  {#- The folder: the memo itself, as a staffer would be handed it. -#}
-  <section class="block wrap" id="folder" aria-labelledby="folder-h">
-    <div class="sec-head">
-      <span class="no">PLOT 01</span>
-      <h2 id="folder-h">The brief</h2>
-      <div class="mode" role="group" aria-label="Reading length">
-        <button type="button" class="mode-btn" data-mode="quick" aria-pressed="false">90 seconds</button>
-        <button type="button" class="mode-btn" data-mode="full" aria-pressed="true">Full brief</button>
-      </div>
-    </div>
-
-  </section>
-  <div class="garden garden-reading">
-    {% gardenBg %}
+  {#- The brief opens straight into the garden. The folder holds one sheet: the focused
+      one-page overview. Its cover is a decorative copy (every word on it is also on
+      the sheets), so it is hidden from assistive tech. Below the folder lies the full
+      file: the rest of the memo, the numbers and the receipts, one loose sheet each. -#}
+  <div class="garden garden-reading" id="folder">
+    {% gardenBg true %}
     <div class="wrap folder-grid">
       <nav class="toc" aria-label="In this brief">
         <h3>In this brief</h3>
         <div class="toc-links">
           {%- for h in content | headings %}
-          <a href="#{{ h.id }}"{% if h.id not in quickSections %} class="full-only"{% endif %}>{{ h.text }}</a>
+          <a href="#{{ h.id }}">{{ h.text }}</a>
           {%- endfor %}
+          {%- if hasNumbers %}<a href="#in-numbers">In numbers</a>{% endif %}
           <a href="#sources">Sources</a>
           <a href="#updates-h">Corrections</a>
         </div>
-        <p class="meta">FILED — {{ date | shortDate | upper }}<br>LAST CHECKED — {{ last_checked | shortDate | upper }}<br>STATUS — PUBLIC RECORD<br>{{ sources | length }} SOURCES · {{ pendingLinks }} LINK{{ "S" if pendingLinks != 1 }} PENDING</p>
-        <a class="btn ghost" href="brief.md" download="brief-{{ no }}-{{ page.fileSlug }}.md">Download (.md)</a>
+        <p class="meta">FILED — {{ date | shortDate | upper }}<br>LAST CHECKED — {{ last_checked | shortDate | upper }}<br>{{ sources | length }} SOURCES · {{ pendingLinks }} LINK{{ "S" if pendingLinks != 1 }} PENDING<br>1-PAGE OVERVIEW + {{ fileSheets }} SHEETS · {{ mins }} MIN READ</p>
+        <div class="toc-actions">
+          <button class="btn ghost" type="button" data-copy="BLUF — {{ site.name }} ({{ site.host }}), Brief {{ no }}, {{ date | shortDate }}: {{ bluf_copy | trim }} {{ page.url | absUrl }}">Copy the bottom line</button>
+          <button class="btn ghost" type="button" data-share="{{ page.url | absUrl }}" data-share-title="Brief {{ no }} — {{ headline }} {{ headline_em }}">Share</button>
+          <a class="btn ghost" href="brief.md" download="brief-{{ no }}-{{ page.fileSlug }}.md">Download (.md)</a>
+          <span class="copied" role="status" aria-live="polite"></span>
+        </div>
       </nav>
 
-      <div class="folder">
-        <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ no }}</span><span class="tab-sub">{{ venue | upper }}</span></div>
-        <div class="folder-back">
-          <span class="coffee" aria-hidden="true"></span>
-          <span class="clip" aria-hidden="true"></span>
-
-          <div class="paper">
-            <span class="paper-stamp" aria-hidden="true">Public<br>record</span>
-            <header class="memo-head">
+      <div class="reading">
+        <div class="folder" data-folder>
+          <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ no }}</span><span class="tab-sub">{{ venue | upper }}</span></div>
+          <div class="folder-back folder-inside">
+            <span class="clip" aria-hidden="true"></span>
+            <article class="sheet sheet-overview" aria-labelledby="brief-h">
+              <span class="paper-stamp" aria-hidden="true">Public<br>record</span>
               <p class="memo-title">Briefing memorandum</p>
-              <dl>
+              <h1 class="sheet-head" id="brief-h">{{ headline }} <em>{{ headline_em }}</em></h1>
+              <dl class="memo-head">
                 <dt>Date</dt><dd>{{ date | longDate }}</dd>
                 <dt>Subject</dt><dd>{{ subject }}</dd>
                 <dt>Prepared for</dt><dd>{{ prepared_for }}</dd>
                 <dt>From</dt><dd>{{ site.name }} — Brief {{ no }}</dd>
               </dl>
-            </header>
-            <div class="memo-body">
-              {{ content | sectionize(quickSections) | safe }}
-            </div>
+              {%- for sec in overviewSecs %}
+              <section class="memo-sec memo-body"{% if sec.id %} aria-labelledby="{{ sec.id }}"{% endif %}>
+                {{ sec.html | safe }}
+              </section>
+              {%- endfor %}
+              <p class="overview-more"><a href="#file">The full file: {{ fileSheets }} more sheets below ↓</a></p>
+            </article>
+            <span class="coffee" aria-hidden="true"></span>
+          </div>
+          <div class="cover cover-swing" aria-hidden="true" inert>
+            {%- set cb = { data: { number: number, date: date, topic: topic, headline: headline, headline_em: headline_em, dek: dek, cartoon: cartoon, bluf: bluf }, fileSlug: page.fileSlug } %}
+            {%- set coverTag = "p" %}{% set coverMeta = "Case file" %}{% set coverHref = "#folder" %}{% set coverEager = true %}
+            {% include "partials/case-cover.njk" %}
+          </div>
+        </div>
 
-            <section class="memo-sources" aria-labelledby="sources">
+        <section class="file" id="file" aria-labelledby="file-h">
+          <h2 class="file-label" id="file-h">The full file · {{ fileSheets }} sheets</h2>
+          <div class="sheets" style="--total-sheets:'{{ fileSheets }}'">
+            {%- if cartoon %}
+            <figure class="sheet sheet-exhibit">
+              <p class="memo-title">Exhibit · editorial cartoon</p>
+              {% image cartoon.src, cartoon.alt, "(min-width: 920px) 760px, 90vw" %}
+              <figcaption>{{ cartoon.caption | md | safe }}</figcaption>
+            </figure>
+            {%- endif %}
+            {%- if hasNumbers %}
+            <section class="sheet sheet-numbers" aria-labelledby="in-numbers">
+              <h2 id="in-numbers">The case, in numbers <a class="h-anchor" href="#in-numbers" aria-label="Link to this section">§</a></h2>
+              <div class="nums">
+                {%- for n in numbers %}
+                <div class="num">
+                  <span class="big">{{ n.big }}{% if n.accent %}<span class="accent">{{ n.accent }}</span>{% endif %}</span>
+                  <p><b>{{ n.label }}</b> {{ n.text | md | safe }}</p>
+                </div>
+                {%- endfor %}
+              </div>
+            </section>
+            {%- endif %}
+            {%- for sec in fileSecs %}
+            <section class="sheet memo-sec memo-body"{% if sec.id %} aria-labelledby="{{ sec.id }}"{% endif %}>
+              {{ sec.html | safe }}
+            </section>
+            {%- endfor %}
+            <section class="sheet memo-sources" aria-labelledby="sources">
               <h2 id="sources">Sources <a class="h-anchor" href="#sources" aria-label="Link to this section">§</a></h2>
               <ol>
                 {%- for s in sources %}
@@ -111,8 +105,7 @@ bodyClass: brief-page
                 {%- endfor %}
               </ol>
             </section>
-
-            <section class="memo-updates" aria-labelledby="updates-h">
+            <section class="sheet memo-updates" aria-labelledby="updates-h">
               <h2 id="updates-h">Corrections &amp; updates</h2>
               {%- if updates and updates.length %}
               <ul>
@@ -123,17 +116,16 @@ bodyClass: brief-page
               {%- else %}
               <p>No corrections since filing. Found an error? See <a href="/standards/#corrections">how corrections work</a>.</p>
               {%- endif %}
+              <p class="memo-foot">{{ disclaimer }} This brief is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
             </section>
-
-            <p class="memo-foot">{{ disclaimer }} This brief is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   </div>
 
   {%- if videos and videos.length %}
-  <section class="block wrap full-only" id="videos">
+  <section class="block wrap" id="videos">
     <div class="sec-head">
       <span class="no">PLOT 02</span>
       <h2>Watch the verification</h2>
@@ -164,7 +156,7 @@ bodyClass: brief-page
   {%- endif %}
 
   {%- if watch and watch.length %}
-  <section class="block wrap full-only" id="watch">
+  <section class="block wrap" id="watch">
     <div class="sec-head">
       <span class="no">PLOT 03</span>
       <h2>What to watch</h2>
@@ -183,7 +175,7 @@ bodyClass: brief-page
   {%- endif %}
 
   {%- if quotes and quotes.length %}
-  <section class="block wrap full-only" id="snark">
+  <section class="block wrap" id="snark">
     <div class="sec-head">
       <span class="no">PLOT 04</span>
       <h2>The Snark Desk</h2>
@@ -208,11 +200,34 @@ bodyClass: brief-page
   </section>
   {%- endif %}
 
-  <nav class="wrap brief-pager" aria-label="More briefs">
-    {%- set prev = briefList | getPreviousCollectionItem(page) %}
-    {%- set next = briefList | getNextCollectionItem(page) %}
-    {% if prev %}<a href="{{ prev.url }}">← Brief {{ prev.data.number | pad3 }} · {{ prev.data.title }}</a>{% else %}<span>First planting.</span>{% endif %}
-    <a href="/briefs/">All briefs</a>
-    {% if next %}<a href="{{ next.url }}">Brief {{ next.data.number | pad3 }} · {{ next.data.title }} →</a>{% else %}<span>Next harvest: <a href="/feed.xml">subscribe</a>.</span>{% endif %}
-  </nav>
+  {#- Keep reading: the next (older) folder lies closed in the garden, ready to open. -#}
+  {%- set older = briefList | getPreviousCollectionItem(page) %}
+  {%- set newer = briefList | getNextCollectionItem(page) %}
+  <section class="garden garden-next" aria-labelledby="next-h">
+    {% gardenBg %}
+    <div class="wrap">
+      <h2 class="next-label" id="next-h">{{ "Next in the drawer" if older else "End of the drawer" }}</h2>
+      {%- if older %}
+      <article class="case case-small" data-case aria-label="Brief {{ older.data.number | pad3 }}">
+        <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ older.data.number | pad3 }}</span><span class="tab-sub">{{ older.data.venue | upper }}</span></div>
+        <div class="case-under" aria-hidden="true">
+          <div class="sheet sheet-peek">
+            <p class="memo-title">Briefing memorandum</p>
+            <p class="peek-head">{{ older.data.headline }} <em>{{ older.data.headline_em }}</em></p>
+            <p class="peek-sub">{{ older.data.subject }}</p>
+          </div>
+        </div>
+        <div class="cover-swing">
+          {%- set cb = older %}{% set coverTag = "h3" %}{% set coverMeta = "Older brief" %}{% set coverHref = older.url + "#folder" %}{% set coverEager = false %}
+          {% include "partials/case-cover.njk" %}
+        </div>
+      </article>
+      {%- else %}
+      <div class="drawer-end">
+        <p>That's every brief so far — this was the first planting.</p>
+        <p>{% if newer %}<a href="{{ newer.url }}">Read the newer one: Brief {{ newer.data.number | pad3 }} →</a> · {% endif %}<a href="/briefs/">All briefs</a> · <a href="/feed.xml">Get the next one in your feed reader</a></p>
+      </div>
+      {%- endif %}
+    </div>
+  </section>
 </article>

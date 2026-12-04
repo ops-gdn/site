@@ -1,0 +1,32 @@
+{#- The front cover of a brief's case file. Shared by the front page (where it is the
+    real content, so the headline is a heading) and the brief page (where it is a
+    decorative copy over the open folder, hidden from assistive tech; the same words
+    are on the first sheet inside).
+    Expects: cb (a briefs collection item), coverTag ("h1" | "h2" | "p"),
+    coverMeta, coverHref, coverEager. -#}
+{%- set cno = cb.data.number | pad3 %}
+<div class="folder-back case-front">
+  <span class="case-label">Case file · {{ site.host }}</span>
+  <p class="case-meta">{{ coverMeta }} · Brief {{ cno }} · {{ cb.data.date | shortDate }} · {{ cb.data.topic }}</p>
+  <{{ coverTag }} class="case-head"><a class="headline-link" href="{{ coverHref }}" data-open-folder>{{ cb.data.headline }} <em>{{ cb.data.headline_em }}</em></a></{{ coverTag }}>
+  <p class="case-dek">{{ cb.data.dek | md | safe }}</p>
+  <div class="case-grid{% if not cb.data.cartoon %} no-art{% endif %}">
+    {%- if cb.data.cartoon %}
+    <figure class="case-print">
+      <span class="clip" aria-hidden="true"></span>
+      {% image "/briefs/" + cb.fileSlug + "/" + cb.data.cartoon.src, cb.data.cartoon.alt, "(min-width: 920px) 560px, 90vw", "", coverEager %}
+      <figcaption>{{ cb.data.cartoon.caption | md | safe }}</figcaption>
+    </figure>
+    {%- endif %}
+    <div class="slip">
+      <p class="slip-h">Bottom line</p>
+      {%- for p in cb.data.bluf %}
+      <p>{{ p | md | safe }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="case-actions">
+    <a class="btn case-btn" href="{{ coverHref }}" data-open-folder>Open the folder →</a>
+  </div>
+  <span class="coffee" aria-hidden="true"></span>
+</div>
