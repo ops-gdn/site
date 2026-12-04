@@ -30,14 +30,37 @@ async function expectClean(page, seen) {
   expect(minLeft, "smallest heading left edge (px)").toBeGreaterThanOrEqual(12);
 }
 
-test("front page leads with the latest brief and links into it", async ({ page }) => {
+test("front page leads with the newest brief and lists every brief", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("136,000 chips.");
-  await expect(page.locator(".drawer-item")).toHaveCount(1);
+  await expect(page.locator("h1")).toContainText("23 senators.");
+  await expect(page.locator(".drawer-item")).toHaveCount(2);
+  await expect(page.locator(".drawer-item").first()).toContainText("BRIEF 002");
   await expectClean(page, seen);
   await page.locator("h1 a").click();
-  await expect(page).toHaveURL(new RegExp(BRIEF));
+  await expect(page).toHaveURL(/\/briefs\/002-questions-they-should-have-asked\/$/);
+});
+
+test("a brief without a cartoon renders its hero and a text-only social card", async ({ page }) => {
+  const seen = watch(page);
+  await page.goto("/briefs/002-questions-they-should-have-asked/");
+  await expect(page.locator("figure.cartoon")).toHaveCount(0);
+  await expect(page.locator(".bluf")).toBeVisible();
+  await expect(page.locator('meta[property="og:image"]')).toHaveCount(0);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary");
+  // Every source in this brief is linked; none may fall back to "link pending".
+  await expect(page.locator(".memo-sources .pending")).toHaveCount(0);
+  await expect(page.locator("#snark p").first()).toContainText("automatically generated transcript");
+  await expectClean(page, seen);
+});
+
+test("Brief 001's social card points at its cartoon", async ({ page, request }) => {
+  await page.goto(BRIEF);
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toMatch(/^https:\/\/dev\.ops\.gdn\/assets\/img\/.+\.jpeg$/);
+  const res = await request.get(new URL(og).pathname);
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("image/jpeg");
 });
 
 test("brief page renders the memo in the folder with its receipts", async ({ page }) => {

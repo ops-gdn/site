@@ -12,11 +12,13 @@ bodyClass: home
   <h1 class="headline"><a class="headline-link" href="{{ latest.url }}">{{ latest.data.headline }} <em>{{ latest.data.headline_em }}</em></a></h1>
   <p class="dek">{{ latest.data.dek | md | safe }}</p>
 
-  <div class="hero-grid">
+  <div class="hero-grid{% if not latest.data.cartoon %} no-art{% endif %}">
+    {%- if latest.data.cartoon %}
     <figure class="cartoon">
       <a class="frame" href="{{ latest.url }}" aria-label="Read Brief {{ no }}">{% image "/briefs/" + latest.fileSlug + "/" + latest.data.cartoon.src, latest.data.cartoon.alt, "(min-width: 920px) 700px, 100vw", "", true %}</a>
       <figcaption>{{ latest.data.cartoon.caption | md | safe }}</figcaption>
     </figure>
+    {%- endif %}
     <aside class="bluf" aria-label="Bottom line up front">
       <div class="termbar"><span class="d"></span><span class="d"></span><span class="d g"></span><span>gardener@garden: ~/briefs/{{ no }} — bluf</span></div>
       <div class="body">
