@@ -30,11 +30,12 @@ async function expectClean(page, seen) {
   expect(minLeft, "smallest heading left edge (px)").toBeGreaterThanOrEqual(12);
 }
 
-test("front page leads with the latest brief and links into it", async ({ page }) => {
+test("front page is the latest brief's closed folder and links into it", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
   await expect(page.locator("h1")).toContainText("136,000 chips.");
-  await expect(page.locator(".drawer-item")).toHaveCount(1);
+  // Just the folder: the drawer, beds and about moved to their own pages.
+  await expect(page.locator(".drawer-item, #beds, #about")).toHaveCount(0);
   await expectClean(page, seen);
   await page.locator("h1 a").click();
   await expect(page).toHaveURL(new RegExp(BRIEF));
@@ -145,6 +146,37 @@ test("what-to-watch marks passed dates as done", async ({ page }) => {
   const items = page.locator(".tl-item");
   await expect(items.filter({ hasText: "The 11-hour closed door" }).locator(".count")).toHaveText("— done");
   await expect(items.filter({ hasText: "Lutnick, scheduled" }).locator(".count")).toHaveText("— in 7 days");
+});
+
+// Dave: "I don't want vertical scrolling on the home page." Checked at this project's
+// own viewport plus common laptop sizes. Measured overflow before the fit work: 230px at
+// 1440x1000, 253px at 1366x768, 139px on a 320x568 phone.
+test("the front page fits one screen, no vertical scroll", async ({ page }, info) => {
+  const sizes = info.project.name === "desktop"
+    ? [null, { width: 1920, height: 1080 }, { width: 1366, height: 768 }, { width: 1280, height: 720 }]
+    : [null, { width: 390, height: 664 }, { width: 360, height: 640 }];
+  for (const size of sizes) {
+    if (size) await page.setViewportSize(size);
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const over = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+    expect(over, `vertical overflow at ${size ? size.width + "x" + size.height : "default viewport"}`).toBeLessThanOrEqual(0);
+    await expect(page.locator(".case .case-btn")).toBeInViewport();
+  }
+});
+
+test("the drawer and the about page hold what left the front page", async ({ page }) => {
+  await page.goto("/briefs/");
+  await expect(page.locator(".drawer-item")).toHaveCount(1);
+  await page.goto("/about/");
+  await expect(page.locator("h1")).toHaveText("What grows here");
+  await expect(page.locator("#beds .desk")).toHaveCount(4);
+  await expect(page.locator("#about .gardener")).toBeVisible();
+  // Old front-page anchors follow their sections.
+  await page.goto("/#about");
+  await expect(page).toHaveURL(/\/about\/#about$/);
+  await page.goto("/#briefs");
+  await expect(page).toHaveURL(/\/briefs\/$/);
 });
 
 test("links shared from the old single-page site land on the same spot", async ({ page }) => {

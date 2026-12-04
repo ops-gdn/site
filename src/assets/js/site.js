@@ -10,9 +10,12 @@
     "#b-gaps": "#gaps-and-loopholes", "#b-sources": "#sources",
     "#videos": "#videos", "#watch": "#watch", "#snark": "#snark"
   };
-  if (document.body.classList.contains("home") && OLD_ANCHORS[location.hash]) {
-    location.replace("/briefs/001-huang-hearing/" + OLD_ANCHORS[location.hash]);
-    return;
+  /* The front page became one screen (just the folder); its old sections moved to
+     their own pages. Links to them still arrive here, so send them on. */
+  var MOVED = { "#briefs": "/briefs/", "#beds": "/about/#beds", "#about": "/about/#about" };
+  if (document.body.classList.contains("home")) {
+    if (OLD_ANCHORS[location.hash]) { location.replace("/briefs/001-huang-hearing/" + OLD_ANCHORS[location.hash]); return; }
+    if (MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }
   }
 
   /* Reading progress */

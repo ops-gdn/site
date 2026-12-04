@@ -614,3 +614,83 @@ html[data-folder="closed"] .folder:not(.is-open){cursor:pointer}
 .sheet-exhibit img{display:block; width:100%; height:auto; margin:6px 0 12px}
 .sheet-exhibit figcaption{font-family:"IBM Plex Mono",monospace; font-size:.76rem; line-height:1.55; color:#3a3428}
 .sheet-exhibit{margin:0}
+
+/* ---------- the front page: one screen, just the folder ----------
+   Dave: no vertical scrolling on the home page. The garden takes whatever height the
+   header leaves and the case file is fitted into it; as the screen gets shorter the
+   cover sheds its extras in order (cartoon, then the bottom-line slip, then on small
+   phones the dek) rather than shrinking text below reading size or cutting it off.
+   Very short screens (a phone held sideways) still scroll: fitting there would mean
+   unreadable type, and the content must never be clipped. */
+body.one-screen{min-height:100vh; min-height:100dvh; display:flex; flex-direction:column}
+body.one-screen main{flex:1 0 auto; display:flex; flex-direction:column}
+body.one-screen footer.site{display:none}
+body.one-screen .whoami{display:none}
+body.one-screen header.mast{padding-top:12px}
+body.one-screen .wordmark{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+body.one-screen .tagline{font-size:.9rem; max-width:56ch}
+body.one-screen .dateline{margin-top:8px; padding:4px 0}
+body.one-screen nav.sections a{padding:8px 10px; min-height:40px}
+body.one-screen .garden-hero{flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; padding:clamp(52px,7vh,84px) 0 clamp(10px,2vh,22px)}
+body.one-screen .garden-hero > .wrap{width:100%}
+body.one-screen .case{margin:0 auto}
+body.one-screen .case-front{padding:clamp(22px,4vh,56px) clamp(20px,5vw,64px) clamp(22px,4vh,48px)}
+body.one-screen .case-head{font-size:clamp(1.9rem, min(5.2vw, 6.6vh), 4rem); margin-bottom:12px}
+body.one-screen .case-dek{margin-bottom:18px}
+body.one-screen .case-actions{margin-top:20px}
+.home-fine{margin:16px 0 0; text-align:center; font-family:"IBM Plex Mono",monospace; font-size:.68rem; letter-spacing:.04em; color:#e8efe2; text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.home-fine a{color:#e8efe2; padding:6px 2px}
+@media (max-height:740px){ body.one-screen .slip{display:none} }
+@media (max-width:620px){
+  body.one-screen .case-print, body.one-screen .slip, body.one-screen .tagline, body.one-screen .strip .right{display:none}
+  body.one-screen .mast-top{gap:4px}
+}
+@media (max-width:620px) and (max-height:760px){ body.one-screen .case-dek{display:none} }
+
+/* ---------- readability pass on the sheets ---------- */
+:root{--paper-ink-2:#3b362b}
+.sheet .memo-body p, .sheet .memo-body li, .sheet.memo-body p, .sheet.memo-body li{font-size:1.06rem; line-height:1.66}
+.sheet p, .sheet li{max-width:66ch}
+/* The coffee ring stays on the folder's margin, never over words. */
+.coffee{width:118px; height:118px}
+.folder-inside > .coffee{right:-52px}
+@media (max-width:620px){ .folder-inside > .coffee, .case .coffee{display:none} }
+
+/* One-screen refinements, from measuring the page at six screen sizes: the cover
+   stacked cartoon and slip under the headline and ran 230-250px past the fold on
+   desktops. The bottom line is the first thing inside the folder, so the front page
+   keeps the cover to label, headline, dek and the button, with the cartoon beside the
+   text where the screen is wide and tall enough for it. */
+body.one-screen .slip{display:none}
+body.one-screen .case-grid.no-art{display:none}
+@media (min-width:1100px) and (min-height:700px){
+  body.one-screen .case-front{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(24px,3vw,48px); align-items:start}
+  body.one-screen .case-front > *{grid-column:1}
+  body.one-screen .case-front > .case-grid{grid-column:2; grid-row:1 / span 5; align-self:center; display:block}
+  body.one-screen .case-print{display:block; transform:rotate(1.4deg)}
+}
+@media (max-width:1099px), (max-height:699px){ body.one-screen .case-print{display:none} }
+@media (max-width:620px){
+  body.one-screen .strip, body.one-screen .dateline > span{display:none}
+  body.one-screen .dateline{border-top:0; margin-top:2px}
+  body.one-screen nav.sections{margin-left:0}
+  body.one-screen nav.sections a{font-size:.74rem; padding:8px 8px}
+}
+/* Laptops (1366x768, 1280x720) ran 78-93px over: the tagline wrapped to four lines
+   beside the wordmark, and the dek ran long in a narrow text column. */
+body.one-screen .mast-top{align-items:center}
+body.one-screen .tagline{max-width:62ch}
+@media (min-width:1100px) and (min-height:700px){
+  body.one-screen .case-front{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+}
+@media (max-height:820px){
+  body.one-screen .garden-hero{padding-top:50px}
+  body.one-screen .case-front{padding-top:22px; padding-bottom:22px}
+  body.one-screen .case-dek{font-size:1rem; line-height:1.5; margin-bottom:12px}
+  body.one-screen .case-actions{margin-top:12px}
+  body.one-screen .case-meta{margin:10px 0 6px}
+}
+@media (max-height:600px){ body.one-screen .case-meta{display:none} }
+/* Jumping to a section focuses its heading (tabindex=-1 from the anchor plugin), and
+   Chrome drew a focus box around it. Headings aren't controls; links keep their rings. */
+h2[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible{outline:none}

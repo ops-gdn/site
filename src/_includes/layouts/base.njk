@@ -70,8 +70,7 @@
       <nav class="sections" aria-label="Site">
         <a href="/briefs/"{% if page.url.startsWith("/briefs/") %} aria-current="page"{% endif %}>Briefs</a>
         <a href="/standards/"{% if page.url == "/standards/" %} aria-current="page"{% endif %}>Standards</a>
-        <a href="/#beds">The Beds</a>
-        <a href="/#about">About</a>
+        <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
         <a href="/feed.xml">Feed</a>
       </nav>
     </div>
