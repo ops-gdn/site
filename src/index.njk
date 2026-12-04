@@ -1,0 +1,111 @@
+---
+layout: layouts/base.njk
+bodyClass: home
+---
+{%- set latest = collections.briefs | last %}
+{%- set no = latest.data.number | pad3 %}
+<div class="front wrap">
+  <div class="kicker">
+    <span class="stamp">Latest · Brief {{ no }}</span>
+    <span><span class="prompt">$</span> ./brief-{{ no }} --public-record · {{ latest.data.venue }} · {{ latest.data.date | shortDate }} · {{ latest.data.topic }}</span>
+  </div>
+  <h1 class="headline"><a class="headline-link" href="{{ latest.url }}">{{ latest.data.headline }} <em>{{ latest.data.headline_em }}</em></a></h1>
+  <p class="dek">{{ latest.data.dek | md | safe }}</p>
+
+  <div class="hero-grid">
+    <figure class="cartoon">
+      <a class="frame" href="{{ latest.url }}" aria-label="Read Brief {{ no }}">{% image "/briefs/" + latest.fileSlug + "/" + latest.data.cartoon.src, latest.data.cartoon.alt, "(min-width: 920px) 700px, 100vw", "", true %}</a>
+      <figcaption>{{ latest.data.cartoon.caption | md | safe }}</figcaption>
+    </figure>
+    <aside class="bluf" aria-label="Bottom line up front">
+      <div class="termbar"><span class="d"></span><span class="d"></span><span class="d g"></span><span>gardener@garden: ~/briefs/{{ no }} — bluf</span></div>
+      <div class="body">
+        <h2>$ cat brief-{{ no }} --bluf</h2>
+        {%- for p in latest.data.bluf %}
+        <p>{{ p | md | safe }}</p>
+        {%- endfor %}
+        <div class="actions">
+          <a class="btn" href="{{ latest.url }}#folder">Open the folder →</a>
+          <a class="btn ghost" href="{{ latest.url }}#snark">Straight to the snark</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="block wrap" id="briefs">
+  <div class="sec-head">
+    <span class="no">THE FILE DRAWER</span>
+    <h2>Every brief</h2>
+    <p>Newest first. Each one: bottom line, findings, receipts, and what is still open.</p>
+  </div>
+  {% include "partials/brief-list.njk" %}
+</section>
+
+<section class="block wrap" id="beds">
+  <div class="sec-head">
+    <span class="no">THE BEDS</span>
+    <h2>What grows here</h2>
+    <p>Brief {{ no }} is one planting, not the whole garden.</p>
+  </div>
+  <div class="desks">
+    {%- for bed in site.beds %}
+    <div class="desk">
+      <span class="dname">Bed · {{ bed.name }}</span>
+      <h3>{{ bed.title }}</h3>
+      <p>{{ bed.text }}</p>
+    </div>
+    {%- endfor %}
+  </div>
+  <h3 class="sub-h">Latest cuttings</h3>
+  <div class="notes">
+    {%- for c in site.cuttings %}
+    <article class="note{% if loop.first %} grn{% endif %}">
+      <span class="ndate">Cutting · {{ c.kicker }}</span>
+      <h3>{{ c.title }}</h3>
+      <p>{{ c.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="block wrap" id="about">
+  <div class="sec-head">
+    <span class="no">THE GARDENER</span>
+    <h2>How the garden works</h2>
+    <p>Real reporting on the issues that land on ordinary people, in a format anyone can use.</p>
+  </div>
+  <div class="gardener">
+    <div class="frame">{% image "/assets/img/gardener.webp", "The Gardener: a hooded figure in dark clothes with glowing phosphor-green circuit trim, face lost in shadow, pruning shears in one hand and a magnifying glass in the other, tending a bed of glowing green seedlings sprouting from documents and hardware.", "(min-width: 760px) 290px, 100vw" %}</div>
+    <div>
+      <h3>Meet <span class="grn">the Gardener</span></h3>
+      <p><b>Fact seeker. Truth finder.</b> The Gardener works the beds after dark: shears for the dead claims, a magnifier for the fine print, and patience for whatever is still growing.</p>
+      <p>What gets planted here is checked against the public record before it blooms — testimony, filings, serial numbers, receipts. What holds up gets tended. What doesn’t gets pruned, on the record, with the clippings left where everyone can see them.</p>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col grn">
+      <h3>Briefs, not takes</h3>
+      <p>Every post is a briefing memorandum: bottom line up front, key findings, background, gaps, what to watch. Ninety seconds? Read the bottom line and the findings. Twenty minutes? The receipts are underneath.</p>
+    </div>
+    <div class="col">
+      <h3>Public record only</h3>
+      <p>Public testimony, public filings, and named reporting. When something isn’t established, the brief says so, in those words. <a href="/standards/">Read the standards.</a></p>
+    </div>
+    <div class="col">
+      <h3>Corrected in the open</h3>
+      <p>Every brief carries its own corrections log. If we got something wrong, the fix and the date sit on the brief itself, not in a quiet edit.</p>
+    </div>
+  </div>
+  {%- if site.greenhouse.length %}
+  <div class="soon">
+    {%- for g in site.greenhouse %}
+    <article>
+      <span class="bno">IN THE GREENHOUSE — {{ g.label | upper }}</span>
+      <h3>{{ g.title }}</h3>
+      <p>{{ g.text }}</p>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</section>

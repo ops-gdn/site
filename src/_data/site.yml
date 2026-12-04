@@ -1,0 +1,40 @@
+name: DevOps Garden
+host: dev.ops.gdn
+url: https://dev.ops.gdn
+description: >-
+  Independent, sourced briefs on the tech and power issues that land on ordinary people:
+  bottom line up front, receipts attached, the open questions marked as open.
+mission: >-
+  Real reporting, not slop. Every brief is checked against the public record, says plainly what is
+  established and what is not, and shows its receipts.
+whoami: "anonymous. fact seeker. truth finder. the garden tends itself."
+beds:
+  - name: Oversight
+    title: "On the Record"
+    text: "Hearings, testimony, and the distance between the two. When an executive goes under oath, we read the transcript closely — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
+  - name: Supply chains
+    title: "Follow the Hardware"
+    text: "Chips are physical. They have serial numbers, shipping routes, collateral filings, and price tags. We follow the metal — GPUs, servers, data centres — because paper compliance and physical reality keep turning out to be different countries."
+  - name: Policy
+    title: "The Toll Booth"
+    text: "Every rule that can be paid to pass, licensed around, or opted out of — tracked. Export controls, tariffs in place of bans, voluntary verification schemes: if there’s a price on the gate, this bed writes it down."
+  - name: Everything else
+    title: "Fresh Cuttings"
+    text: "Short posts on the rest of the industry and the rest of the workbench: DevOps, cloud money, AI infrastructure, local compute, and whatever else crosses the desk that week. Snark included; sourcing still applies."
+cuttings:
+  - kicker: "The deal that wasn’t"
+    title: "Oracle walked away from ~$7 billion"
+    text: "Oracle reportedly cancelled a ~$7B arrangement that would have given Tencent access to 100,000 chips through Southeast Asian data centres. Read that twice: the remote-compute loophole was big enough to price, and legible enough to kill — once someone looked at it."
+  - kicker: "Compute tourism"
+    title: "Blackwell, available by the hour in Europe"
+    text: "Moonshot AI discussed leasing Blackwell capacity from European data centres. The chips never cross a border; the capability does. Any control regime that only watches shipping lanes is guarding the wrong door."
+  - kicker: "Preferred partners"
+    title: "The partner programme is the attack surface"
+    text: "Shanghai Century Li Tong — an Nvidia preferred cloud partner, with reported ties to Alice Huang’s sister — served Alibaba and Tencent. Megaspeed was a Cloud Partner too. The badge that’s supposed to mean “vetted” keeps appearing in the diversion column."
+greenhouse:
+  - label: "Brief 002"
+    title: "The Dec 9 readout"
+    text: "Whatever the House Intelligence Committee chooses to say publicly after its classified session with Huang — and whatever it conspicuously doesn’t."
+  - label: "Brief 003"
+    title: "Lutnick, Dec 17"
+    text: "The Commerce Secretary defends his own rulebook: why Megaspeed ran for two years, and what the February deadline will actually require."

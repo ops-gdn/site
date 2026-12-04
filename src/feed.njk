@@ -1,0 +1,26 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.name }}</title>
+  <subtitle>{{ site.description | trim }}</subtitle>
+  <link href="{{ site.url }}/feed.xml" rel="self"/>
+  <link href="{{ site.url }}/"/>
+  <id>{{ site.url }}/</id>
+  {%- set newest = collections.briefs | last %}
+  <updated>{{ (newest.data.last_checked or newest.data.date) | isoDate }}</updated>
+  <author><name>{{ site.name }}</name></author>
+  {%- for b in collections.briefs | reverse %}
+  <entry>
+    <title>Brief {{ b.data.number | pad3 }} — {{ b.data.headline }} {{ b.data.headline_em }}</title>
+    <link href="{{ b.url | absUrl }}"/>
+    <id>{{ b.url | absUrl }}</id>
+    <published>{{ b.data.date | isoDate }}</published>
+    <updated>{{ (b.data.last_checked or b.data.date) | isoDate }}</updated>
+    <summary>{{ b.data.bluf_copy | trim }}</summary>
+    <content type="html">{{ b.content }}</content>
+  </entry>
+  {%- endfor %}
+</feed>

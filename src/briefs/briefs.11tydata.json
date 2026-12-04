@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/brief.njk",
+  "tags": ["brief"],
+  "quickSections": ["bottom-line-up-front", "key-findings"]
+}

@@ -1,0 +1,215 @@
+---
+layout: layouts/base.njk
+bodyClass: brief-page
+---
+{%- set no = number | pad3 %}
+{%- set briefList = collections.briefs %}
+{%- set mins = content | stripTags | readingMinutes %}
+{%- set pendingLinks = sources | rejectattr("url") | length %}
+<article class="brief-wrap" data-brief="{{ no }}">
+  <div class="front wrap">
+    <div class="kicker">
+      <span class="stamp">{{ stamp }}</span>
+      <span><span class="prompt">$</span> ./brief-{{ no }} --public-record · {{ venue }} · {{ date | shortDate }} · {{ topic }}</span>
+    </div>
+    <h1 class="headline">{{ headline }} <em>{{ headline_em }}</em></h1>
+    <p class="dek">{{ dek | md | safe }}</p>
+
+    <div class="hero-grid">
+      <figure class="cartoon">
+        <div class="frame">{% image cartoon.src, cartoon.alt, "(min-width: 920px) 700px, 100vw", "", true %}</div>
+        <figcaption>{{ cartoon.caption | md | safe }}</figcaption>
+      </figure>
+
+      <aside class="bluf" aria-label="Bottom line up front">
+        <div class="termbar"><span class="d"></span><span class="d"></span><span class="d g"></span><span>gardener@garden: ~/briefs/{{ no }} — bluf</span></div>
+        <div class="body">
+          <h2>$ cat brief-{{ no }} --bluf</h2>
+          {%- for p in bluf %}
+          <p>{{ p | md | safe }}</p>
+          {%- endfor %}
+          <div class="actions">
+            <a class="btn" href="#folder">Open the folder ↓</a>
+            <button class="btn ghost" type="button" data-copy="BLUF — {{ site.name }} ({{ site.host }}), Brief {{ no }}, {{ date | shortDate }}: {{ bluf_copy | trim }} {{ page.url | absUrl }}">Copy the BLUF</button>
+            <button class="btn ghost" type="button" data-share="{{ page.url | absUrl }}" data-share-title="Brief {{ no }} — {{ headline }} {{ headline_em }}">Share</button>
+            <span class="copied" role="status" aria-live="polite"></span>
+          </div>
+          <p class="readtime mono">// {{ mins }} min full read · 90 seconds if you stop at the findings</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>// The case, in numbers — all from public reporting &amp; testimony</h2>
+      <div class="nums">
+        {%- for n in numbers %}
+        <div class="num">
+          <span class="big">{{ n.big }}{% if n.accent %}<span class="accent">{{ n.accent }}</span>{% endif %}</span>
+          <p><b>{{ n.label }}</b> {{ n.text | md | safe }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+
+  {#- The folder: the memo itself, as a staffer would be handed it. -#}
+  <section class="block wrap" id="folder" aria-labelledby="folder-h">
+    <div class="sec-head">
+      <span class="no">PLOT 01</span>
+      <h2 id="folder-h">The brief</h2>
+      <div class="mode" role="group" aria-label="Reading length">
+        <button type="button" class="mode-btn" data-mode="quick" aria-pressed="false">90 seconds</button>
+        <button type="button" class="mode-btn" data-mode="full" aria-pressed="true">Full brief</button>
+      </div>
+    </div>
+
+    <div class="folder-grid">
+      <nav class="toc" aria-label="In this brief">
+        <h3>In this brief</h3>
+        <div class="toc-links">
+          {%- for h in content | headings %}
+          <a href="#{{ h.id }}"{% if h.id not in quickSections %} class="full-only"{% endif %}>{{ h.text }}</a>
+          {%- endfor %}
+          <a href="#sources">Sources</a>
+          <a href="#updates-h">Corrections</a>
+        </div>
+        <p class="meta">FILED — {{ date | shortDate | upper }}<br>LAST CHECKED — {{ last_checked | shortDate | upper }}<br>STATUS — PUBLIC RECORD<br>{{ sources | length }} SOURCES · {{ pendingLinks }} LINK{{ "S" if pendingLinks != 1 }} PENDING</p>
+        <a class="btn ghost" href="brief.md" download="brief-{{ no }}-{{ page.fileSlug }}.md">Download (.md)</a>
+      </nav>
+
+      <div class="folder">
+        <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ no }}</span><span class="tab-sub">{{ venue | upper }}</span></div>
+        <div class="folder-back">
+          <span class="coffee" aria-hidden="true"></span>
+          <span class="clip" aria-hidden="true"></span>
+
+          <div class="paper">
+            <span class="paper-stamp" aria-hidden="true">Public<br>record</span>
+            <header class="memo-head">
+              <p class="memo-title">Briefing memorandum</p>
+              <dl>
+                <dt>Date</dt><dd>{{ date | longDate }}</dd>
+                <dt>Subject</dt><dd>{{ subject }}</dd>
+                <dt>Prepared for</dt><dd>{{ prepared_for }}</dd>
+                <dt>From</dt><dd>{{ site.name }} — Brief {{ no }}</dd>
+              </dl>
+            </header>
+            <div class="memo-body">
+              {{ content | sectionize(quickSections) | safe }}
+            </div>
+
+            <section class="memo-sources" aria-labelledby="sources">
+              <h2 id="sources">Sources <a class="h-anchor" href="#sources" aria-label="Link to this section">§</a></h2>
+              <ol>
+                {%- for s in sources %}
+                <li><strong>{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.who }}</a>{% else %}{{ s.who }}{% endif %}</strong> — {{ s.what | md | safe }}{% if not s.url %} <span class="pending" title="This source is named but not yet linked here.">link pending</span>{% endif %}</li>
+                {%- endfor %}
+              </ol>
+            </section>
+
+            <section class="memo-updates" aria-labelledby="updates-h">
+              <h2 id="updates-h">Corrections &amp; updates</h2>
+              {%- if updates and updates.length %}
+              <ul>
+                {%- for u in updates %}
+                <li><span class="u-kind u-{{ u.kind }}">{{ u.kind }}</span> {{ u.date | shortDate }} — {{ u.text | md | safe }}</li>
+                {%- endfor %}
+              </ul>
+              {%- else %}
+              <p>No corrections since filing. Found an error? See <a href="/standards/#corrections">how corrections work</a>.</p>
+              {%- endif %}
+            </section>
+
+            <p class="memo-foot">{{ disclaimer }} This brief is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- if videos and videos.length %}
+  <section class="block wrap full-only" id="videos">
+    <div class="sec-head">
+      <span class="no">PLOT 02</span>
+      <h2>Watch the verification</h2>
+      <p>Independent walk-throughs — filings, serials, and routes, on camera.</p>
+    </div>
+    <div class="vplayer">
+      <div class="ratio" data-player>
+        <button class="facade" type="button" data-facade aria-label="Play the selected video">
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="vt" data-facade-title>{{ videos[0].title }}</span>
+          <span class="vm" data-facade-meta>{{ videos[0].by }} · {{ videos[0].meta }} · Tap to play</span>
+        </button>
+      </div>
+    </div>
+    <div class="vlist" role="group" aria-label="Choose a video">
+      {%- for v in videos %}
+      <div class="vrow-wrap">
+        <button class="vrow" type="button" data-vid="{{ v.id }}" data-title="{{ v.title }}" data-meta="{{ v.by }} · {{ v.meta }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+          <span class="idx">{{ loop.index | pad2 }}</span>
+          <span><span class="t">{{ v.title }}</span><span class="d">{{ v.text }}</span></span>
+        </button>
+        <a class="vlink" href="https://www.youtube.com/watch?v={{ v.id }}" rel="noopener">{{ v.by }} · open on YouTube ↗</a>
+      </div>
+      {%- endfor %}
+    </div>
+    <p class="mono note-fine">// Videos are the work of their creators, embedded from YouTube (no-cookie) only when you press play. This garden summarizes; it does not re-report their reporting as its own.</p>
+  </section>
+  {%- endif %}
+
+  {%- if watch and watch.length %}
+  <section class="block wrap full-only" id="watch">
+    <div class="sec-head">
+      <span class="no">PLOT 03</span>
+      <h2>What to watch</h2>
+      <p>Dates that decide whether this stays a compliance story or becomes an enforcement one.</p>
+    </div>
+    <ol class="tl">
+      {%- for w in watch %}
+      <li class="tl-item"{% if w.date %} data-date="{{ w.date | isoDate }}"{% endif %}>
+        <span class="when">{% if w.date %}{{ w.date | longDate }}{% else %}{{ w.when }}{% endif %} <span class="count"></span></span>
+        <h3>{{ w.title }}</h3>
+        <p>{{ w.text | md | safe }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endif %}
+
+  {%- if quotes and quotes.length %}
+  <section class="block wrap full-only" id="snark">
+    <div class="sec-head">
+      <span class="no">PLOT 04</span>
+      <h2>The Snark Desk</h2>
+      <p>Commentary policy: the record is funnier than anything we could invent. Verbatim.</p>
+    </div>
+    <div class="snark-grid">
+      {%- for q in quotes %}
+      <blockquote class="line">
+        <p>“{{ q.text }}”</p>
+        <footer><b>{{ q.who }}</b> · {{ q.note }}</footer>
+      </blockquote>
+      {%- endfor %}
+    </div>
+    {%- if weeding and weeding.length %}
+    <div class="snark-note">
+      <h3>// Weeding notes</h3>
+      {%- for w in weeding %}
+      <p><strong>{{ w.title }}</strong> {{ w.text | md | safe }}</p>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </section>
+  {%- endif %}
+
+  <nav class="wrap brief-pager" aria-label="More briefs">
+    {%- set prev = briefList | getPreviousCollectionItem(page) %}
+    {%- set next = briefList | getNextCollectionItem(page) %}
+    {% if prev %}<a href="{{ prev.url }}">← Brief {{ prev.data.number | pad3 }} · {{ prev.data.title }}</a>{% else %}<span>First planting.</span>{% endif %}
+    <a href="/briefs/">All briefs</a>
+    {% if next %}<a href="{{ next.url }}">Brief {{ next.data.number | pad3 }} · {{ next.data.title }} →</a>{% else %}<span>Next harvest: <a href="/feed.xml">subscribe</a>.</span>{% endif %}
+  </nav>
+</article>

@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Fails on broken links/anchors, third-party loads, page-weight regressions, and a
+      # brief download that has drifted from its page. Prints which sources lack links.
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+        env:
+          CI: "true"
+      # Screenshots of every smoke test, desktop and phone: look at them, a green run
+      # doesn't show the folder is drawn right.
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-screenshots
+          path: |
+            test-results/
+            playwright-report/
+          retention-days: 14

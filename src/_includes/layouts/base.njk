@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a07">
+{%- set pageTitle = (title + " — " + site.name) if title else (site.name + " — " + site.host) %}
+{%- set pageDesc = (description or site.description) | stripTags | trim %}
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ pageDesc }}">
+<link rel="canonical" href="{{ page.url | absUrl }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }} — new briefs" href="/feed.xml">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ ogTitle or pageTitle }}">
+<meta property="og:description" content="{{ pageDesc }}">
+<meta property="og:url" content="{{ page.url | absUrl }}">
+<meta property="og:type" content="{{ 'article' if number else 'website' }}">
+{%- if ogImage %}
+<meta property="og:image" content="{{ ogImage }}">
+<meta property="og:image:alt" content="{{ ogImageAlt | trim }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- else %}
+<meta name="twitter:card" content="summary">
+{%- endif %}
+{#- Preload only the two faces every page paints above the fold; the rest load on demand. #}
+<link rel="preload" href="/assets/fonts/libre-franklin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="{{ bodyClass }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="strip">
+  <div class="wrap">
+    <span><span class="live">● LIVE</span>&nbsp; INDEPENDENT · UNBYLINED · NO AFFILIATION</span>
+    <span class="right">EVERY CLAIM SOURCED TO THE PUBLIC RECORD<span class="blink">_</span></span>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="whoami"><span class="prompt">gardener@devops-garden:~$</span> whoami<br><span class="out">→ {{ site.whoami }}</span></p>
+    <div class="mast-top">
+      <a class="wordmark" href="/">DevOps <span class="grn">Garden</span><span class="cursor" aria-hidden="true"></span></a>
+      <p class="tagline"><b>{{ site.host }}</b> — real reporting, not slop. Sourced briefs on the tech and power issues that land on ordinary people: bottom line up front, receipts attached, snark earned.</p>
+    </div>
+    <div class="dateline">
+      {%- set latest = collections.briefs | last %}
+      <span>{{ (date if number else latest.data.date) | longDate | upper }}</span>
+      <span>SEASON 1 — {{ collections.briefs | length }} BRIEF{{ "S" if (collections.briefs | length) != 1 }} FILED</span>
+      <nav class="sections" aria-label="Site">
+        <a href="/briefs/"{% if page.url.startsWith("/briefs/") %} aria-current="page"{% endif %}>Briefs</a>
+        <a href="/standards/"{% if page.url == "/standards/" %} aria-current="page"{% endif %}>Standards</a>
+        <a href="/#beds">The Beds</a>
+        <a href="/#about">About</a>
+        <a href="/feed.xml">Feed</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site">
+  <div class="wrap cols2">
+    <div>
+      <p><strong>{{ site.name }}</strong> — {{ site.host }}. {{ site.mission }}</p>
+      <p>This site is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
+      <p class="fine">NO COOKIES · NO TRACKERS · FONTS SERVED FROM THIS SITE · VIDEOS EMBED FROM YOUTUBE ONLY WHEN YOU PRESS PLAY<br>$ uptime: grown, not generated</p>
+    </div>
+    <div>
+      <p class="fine">THE GARDEN<br>
+        <a href="/briefs/">Every brief</a><br>
+        <a href="/standards/">How we check, and how we correct</a><br>
+        <a href="/feed.xml">Subscribe (Atom feed)</a><br>
+        <a href="https://github.com/ops-gdn/site">Source of this site</a>
+      </p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

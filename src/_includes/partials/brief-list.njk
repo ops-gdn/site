@@ -1,0 +1,14 @@
+<ol class="drawer" reversed>
+  {%- for b in collections.briefs | reverse %}
+  <li class="drawer-item">
+    <a href="{{ b.url }}">
+      <span class="dr-tab">BRIEF {{ b.data.number | pad3 }}</span>
+      <span class="dr-body">
+        <span class="dr-meta">{{ b.data.date | shortDate }} · {{ b.data.venue }} · {{ b.data.topic }}</span>
+        <span class="dr-title">{{ b.data.headline }} <em>{{ b.data.headline_em }}</em></span>
+        <span class="dr-sub">{{ b.data.subject }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ol>

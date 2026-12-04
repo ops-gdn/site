@@ -1,0 +1,32 @@
+---
+pagination:
+  data: collections.briefs
+  size: 1
+  alias: b
+permalink: "{{ b.url }}brief.md"
+eleventyExcludeFromCollections: true
+---
+# BRIEFING MEMORANDUM
+
+**BRIEF:** {{ b.data.number | pad3 }} — {{ site.name }} ({{ b.url | absUrl }})
+**DATE:** {{ b.data.date | longDate }}
+**SUBJECT:** {{ b.data.subject }}
+**PREPARED FOR:** {{ b.data.prepared_for }}
+**LAST CHECKED:** {{ b.data.last_checked | longDate }}
+
+---
+
+{{ b.inputPath | rawBody | safe }}
+
+## Sources
+{% for s in b.data.sources %}
+- {{ s.who }} — {{ s.what }}{% if s.url %} <{{ s.url }}>{% else %} (link pending){% endif %}
+{%- endfor %}
+
+## Corrections & updates
+{% if b.data.updates.length %}{% for u in b.data.updates %}
+- {{ u.date | shortDate }} ({{ u.kind }}): {{ u.text }}
+{%- endfor %}{% else %}
+None since filing.
+{% endif %}
+*{{ b.data.disclaimer }} This brief is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.*
