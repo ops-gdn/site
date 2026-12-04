@@ -73,6 +73,22 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("rawBody", (inputPath) =>
     fs.readFileSync(inputPath, "utf8").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "").trim());
 
+  // The garden photo behind the reading areas. Decorative, so alt is empty on purpose:
+  // a screen reader announcing "photo of a garden" before every brief is noise.
+  eleventyConfig.addAsyncShortcode("gardenBg", async function (eager = false) {
+    // The source is 1344px wide (local FLUX render); eleventy-img never upscales, so
+    // these are the only widths it can make.
+    const meta = await Image("src/assets/img/garden.jpg", {
+      widths: [800, 1344],
+      formats: ["avif", "webp", "jpeg"],
+      outputDir: "_site/assets/img/",
+      urlPath: "/assets/img/",
+    });
+    const attrs = { alt: "", sizes: "100vw", class: "garden-photo", loading: eager ? "eager" : "lazy", decoding: "async" };
+    if (eager) attrs.fetchpriority = "high";
+    return Image.generateHTML(meta, attrs);
+  });
+
   eleventyConfig.addFilter("absUrl", (url) => new URL(url, SITE_URL).href);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
   eleventyConfig.addFilter("longDate", (d) =>

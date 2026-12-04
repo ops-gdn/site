@@ -40,6 +40,21 @@ test("front page leads with the latest brief and links into it", async ({ page }
   await expect(page).toHaveURL(new RegExp(BRIEF));
 });
 
+// Dark header on top, garden below for the reading: the front page's case file and
+// each brief's open folder both sit in a .garden band with a decorative photo.
+test("the reading areas sit in the garden, under the dark header", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("header.mast")).toBeVisible();
+  const photo = page.locator(".garden-hero .garden-photo");
+  await expect(photo).toHaveAttribute("alt", "");
+  // A missing or failed photo leaves the band a flat green; naturalWidth 0 is how that shows.
+  await expect.poll(() => photo.evaluate((img) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator(".case .case-btn")).toHaveAttribute("href", /\/briefs\/.+\/#folder$/);
+  await page.goto(BRIEF);
+  await expect(page.locator(".garden-reading .paper")).toBeVisible();
+  await expect(page.locator(".garden-reading .toc")).toBeVisible();
+});
+
 test("brief page renders the memo in the folder with its receipts", async ({ page }) => {
   const seen = watch(page);
   await page.goto(BRIEF);

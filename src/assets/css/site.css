@@ -307,12 +307,14 @@ html[data-mode="quick"] .memo-sec[data-quick="no"]{display:none}
   /* Edges darken where hands hold a folder. */
   box-shadow:inset 0 0 0 1px rgba(80,55,20,.35), inset 0 0 70px rgba(95,60,18,.42), inset 0 0 14px rgba(70,45,12,.4);
   /* Slightly uneven outline: a folder that has been in a bag for a month isn't a rectangle. */
-  clip-path:polygon(0 .4%, 22% 0, 58% .3%, 100% 0, 99.7% 38%, 100% 71%, 99.5% 99.2%, 96.8% 100%, 61% 99.6%, 18% 100%, .2% 99.5%, 0 64%, .35% 31%);
+  /* The last two points cut the dog-eared corner out of the card itself, so whatever lies
+     under the folder shows through; painting the gap in the page colour only worked on black. */
+  clip-path:polygon(0 .4%, 22% 0, 58% .3%, 100% 0, 99.7% 38%, 100% 71%, 100% calc(100% - 58px), calc(100% - 58px) 100%, 61% 99.6%, 18% 100%, .2% 99.5%, 0 64%, .35% 31%);
 }
 /* Dog-eared corner */
 .folder-back::after{
   content:""; position:absolute; right:0; bottom:0; width:58px; height:58px;
-  background:linear-gradient(315deg, var(--soil) 0 49%, #b28c4b 50%, #e2c588 72%, #c8a462 100%);
+  background:linear-gradient(315deg, transparent 0 50%, #b28c4b 50%, #e2c588 72%, #c8a462 100%);
   box-shadow:-4px -4px 10px rgba(60,40,10,.25);
 }
 /* On top of the memo, half off its edge: a cup put down on the open folder. Plain
@@ -434,3 +436,59 @@ ol.tl{list-style:none; padding:0; margin:0 0 0 8px}
 }
 
 .note-src{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.04em; color:var(--ink-3); margin-top:8px}
+/* ---------- the garden: where the reading happens ----------
+   The header stays dark; below it, briefs lie on a garden. The photo is position:fixed
+   inside a band that clips it (clip-path), so it stays put while a 5000px folder scrolls
+   over it. A plain background-size:cover on a band that tall would blow the photo up to a
+   blur, and background-attachment:fixed is ignored by most phone browsers. */
+.garden{position:relative; isolation:isolate; clip-path:inset(0); background:#22341d; padding:clamp(48px,7vw,96px) 0 clamp(56px,8vw,110px)}
+.garden-photo{position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2}
+/* Soft dark edges where the garden meets the dark sections above and below. */
+.garden::after{content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(rgba(7,10,7,.7), rgba(7,10,7,0) 90px, rgba(7,10,7,0) calc(100% - 90px), rgba(7,10,7,.7))}
+.garden-reading{margin-top:0}
+.garden-reading .folder{margin-top:44px}
+/* The table of contents sits on the photo, so it gets its own dark glass panel. */
+.garden .toc{background:rgba(7,10,7,.82); border:1px solid var(--line-strong); padding:16px 16px 18px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); margin-top:44px}
+#folder{padding-bottom:0}
+#folder .sec-head{margin-bottom:0}
+
+/* ---------- the closed case file (front page) ---------- */
+.case{position:relative; max-width:980px; margin:40px auto 0; box-shadow:0 30px 60px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.35); border-radius:4px 10px 6px 3px}
+.case .folder-tab{top:-40px}
+/* The closed cover drops the flecks: under a headline they read as noise, not age. */
+.case-front{
+  background:
+    radial-gradient(ellipse 9% 14% at 99% 46%, rgba(85,52,14,.30), transparent 70%),
+    radial-gradient(ellipse 18% 6% at 30% 100%, rgba(85,52,14,.22), transparent 70%),
+    var(--grain-light), var(--mottle),
+    linear-gradient(160deg, #e8cd93 0%, var(--manila) 45%, #cfab68 100%);
+  padding:clamp(28px,6vw,72px) clamp(20px,6vw,72px) clamp(30px,5vw,60px); color:#141410}
+/* A shallow lip near the top where the front cover folds over the back. */
+.case-front::before{content:""; position:absolute; left:0; right:0; top:0; height:12px; background:linear-gradient(rgba(60,40,10,.22), transparent); pointer-events:none}
+.case-label{display:inline-block; transform:rotate(-1.4deg); background:var(--grain), #f3ecd8; border:1px solid rgba(60,45,20,.45); box-shadow:0 1px 2px rgba(0,0,0,.25);
+  padding:6px 12px 5px; font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:#26221a}
+.case-meta{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:#3b3222; margin:14px 0 10px}
+.case-head{font-weight:900; font-size:clamp(2.2rem,6vw,4.2rem); line-height:1.0; letter-spacing:-.02em; margin:0 0 16px; max-width:17ch; color:#111}
+.case-head em{font-style:normal; color:#17552c}
+.case-head .headline-link:hover em{text-decoration-color:#17552c}
+.case-dek{font-size:clamp(1.02rem,2vw,1.18rem); line-height:1.55; color:#2a261c; max-width:62ch; margin:0 0 26px}
+.case-dek strong{color:#000}
+.case-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:28px; align-items:start}
+@media (min-width:860px){ .case-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)} .case-grid.no-art{grid-template-columns:minmax(0,640px)} }
+/* The cartoon as a print clipped to the cover. */
+.case-print{position:relative; margin:0; background:#f7f3e8; padding:10px 10px 12px; transform:rotate(-1.2deg); box-shadow:0 2px 3px rgba(0,0,0,.25), 0 10px 20px rgba(60,40,10,.25)}
+.case-print img{display:block; width:100%; height:auto}
+.case-print figcaption{font-family:"IBM Plex Mono",monospace; font-size:.72rem; line-height:1.5; color:#3a3428; margin-top:9px}
+.case-print figcaption b, .case-print figcaption strong{color:#111}
+.case-print .clip{top:-26px; left:28px}
+/* The bottom line, typed on a slip. */
+.slip{position:relative; background:var(--grain), #fbf8ef; color:var(--paper-ink); padding:18px 20px 8px; transform:rotate(.8deg); box-shadow:0 2px 3px rgba(0,0,0,.22), 0 10px 18px rgba(60,40,10,.2)}
+.slip h2{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; letter-spacing:.16em; text-transform:uppercase; margin:0 0 10px; padding-bottom:8px; border-bottom:1.5px solid var(--paper-ink)}
+.slip p{font-size:.96rem; line-height:1.55; margin:0 0 11px}
+.case-actions{display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:28px}
+.btn.case-btn{background:#1b211b; border-color:#1b211b; color:#f2efe4}
+.btn.case-btn:hover{background:#17552c; border-color:#17552c; color:#fff}
+.case-link{font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.8rem; color:#1f3d22; padding:10px 0}
+.case .coffee{top:auto; bottom:6%; right:clamp(-30px,-2vw,-10px)}
+@media (max-width:620px){ .case-print, .slip{transform:none} }
