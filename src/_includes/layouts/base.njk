@@ -36,7 +36,7 @@
 <div class="strip">
   <div class="wrap">
     <span><span class="live">● LIVE</span>&nbsp; INDEPENDENT · UNBYLINED · NO AFFILIATION</span>
-    <span class="right">EVERY CLAIM SOURCED TO THE PUBLIC RECORD<span class="blink">_</span></span>
+    <span class="right">SOURCES ON EVERY BRIEF · CORRECTIONS IN THE OPEN<span class="blink">_</span></span>
   </div>
 </div>
 
@@ -49,7 +49,8 @@
     </div>
     <div class="dateline">
       {%- set latest = collections.briefs | last %}
-      <span>{{ (date if number else latest.data.date) | longDate | upper }}</span>
+      {#- A date under a news masthead reads as today's, so say what it is. #}
+      <span>{{ (("FILED · " + (date | shortDate)) if number else ("LATEST BRIEF · " + (latest.data.date | shortDate))) | upper }}</span>
       <span>SEASON 1 — {{ collections.briefs | length }} BRIEF{{ "S" if (collections.briefs | length) != 1 }} FILED</span>
       <nav class="sections" aria-label="Site">
         <a href="/briefs/"{% if page.url.startsWith("/briefs/") %} aria-current="page"{% endif %}>Briefs</a>
@@ -71,7 +72,7 @@
     <div>
       <p><strong>{{ site.name }}</strong> — {{ site.host }}. {{ site.mission }}</p>
       <p>This site is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
-      <p class="fine">NO COOKIES · NO TRACKERS · FONTS SERVED FROM THIS SITE · VIDEOS EMBED FROM YOUTUBE ONLY WHEN YOU PRESS PLAY<br>$ uptime: grown, not generated</p>
+      <p class="fine">NO COOKIES · NO TRACKERS · FONTS SERVED FROM THIS SITE · VIDEOS EMBED FROM YOUTUBE ONLY WHEN YOU PRESS PLAY · HOSTED ON GITHUB PAGES, WHICH LOGS VISITOR IP ADDRESSES<br>$ uptime: grown, not generated</p>
     </div>
     <div>
       <p class="fine">THE GARDEN<br>

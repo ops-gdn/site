@@ -6,7 +6,7 @@ Live at **https://dev.ops.gdn**.
 
 ## How it's built
 
-A static site built with [Eleventy](https://www.11ty.dev/) and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. No server, no cookies, no trackers, no third-party requests until a reader presses play on a video.
+A static site built with [Eleventy](https://www.11ty.dev/) and published to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`. No application server, no cookies, no trackers, no third-party requests until a reader presses play on a video.
 
 ```
 src/

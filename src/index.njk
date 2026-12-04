@@ -64,6 +64,9 @@ bodyClass: home
       <span class="ndate">Cutting · {{ c.kicker }}</span>
       <h3>{{ c.title }}</h3>
       <p>{{ c.text }}</p>
+      {%- if c.source %}
+      <p class="note-src">Source: <a href="{{ c.source.url }}" rel="noopener">{{ c.source.who }}</a></p>
+      {%- endif %}
     </article>
     {%- endfor %}
   </div>
@@ -80,7 +83,7 @@ bodyClass: home
     <div>
       <h3>Meet <span class="grn">the Gardener</span></h3>
       <p><b>Fact seeker. Truth finder.</b> The Gardener works the beds after dark: shears for the dead claims, a magnifier for the fine print, and patience for whatever is still growing.</p>
-      <p>What gets planted here is checked against the public record before it blooms — testimony, filings, serial numbers, receipts. What holds up gets tended. What doesn’t gets pruned, on the record, with the clippings left where everyone can see them.</p>
+      <p>What gets planted here is checked against its sources before it blooms — testimony, filings, serial numbers, receipts. What holds up gets tended. What doesn’t gets pruned, on the record, with the clippings left where everyone can see them.</p>
     </div>
   </div>
   <div class="cols">
@@ -89,8 +92,8 @@ bodyClass: home
       <p>Every post is a briefing memorandum: bottom line up front, key findings, background, gaps, what to watch. Ninety seconds? Read the bottom line and the findings. Twenty minutes? The receipts are underneath.</p>
     </div>
     <div class="col">
-      <h3>Public record only</h3>
-      <p>Public testimony, public filings, and named reporting. When something isn’t established, the brief says so, in those words. <a href="/standards/">Read the standards.</a></p>
+      <h3>Public sources only</h3>
+      <p>Public testimony, public filings, and named outlets’ reporting — including their anonymous sources, flagged as such. When something isn’t established, the brief says so, in those words. <a href="/standards/">Read the standards.</a></p>
     </div>
     <div class="col">
       <h3>Corrected in the open</h3>

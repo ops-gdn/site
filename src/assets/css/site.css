@@ -432,3 +432,5 @@ ol.tl{list-style:none; padding:0; margin:0 0 0 8px}
   .memo-sec{display:block !important}
   .memo-body a[href^="http"]::after, .memo-sources a::after{content:" <" attr(href) ">"; font-size:.8em; word-break:break-all}
 }
+
+.note-src{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.04em; color:var(--ink-3); margin-top:8px}

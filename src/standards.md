@@ -27,7 +27,7 @@ Quotes are verbatim, attributed to the person who said them and the occasion the
 
 ## Tools
 
-Research may use software, including AI tools, to find and organise material. Nothing is published on a tool's say-so: every claim in a brief is checked against the source it cites, by a person, before it goes up.
+Research uses software, including AI tools, to find, read and cross-check material. Nothing is published on a tool's say-so: every claim in a brief is checked against the source it cites before it goes up, and when we miss something, the correction goes on the brief.
 
 ## Corrections
 

@@ -11,30 +11,33 @@ whoami: "anonymous. fact seeker. truth finder. the garden tends itself."
 beds:
   - name: Oversight
     title: "On the Record"
-    text: "Hearings, testimony, and the distance between the two. When an executive goes under oath, we read the transcript closely — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
+    text: "Hearings, testimony, and the distance between the two. When an executive testifies, we read the record closely — transcript when there is one — — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
   - name: Supply chains
     title: "Follow the Hardware"
     text: "Chips are physical. They have serial numbers, shipping routes, collateral filings, and price tags. We follow the metal — GPUs, servers, data centres — because paper compliance and physical reality keep turning out to be different countries."
   - name: Policy
     title: "The Toll Booth"
-    text: "Every rule that can be paid to pass, licensed around, or opted out of — tracked. Export controls, tariffs in place of bans, voluntary verification schemes: if there’s a price on the gate, this bed writes it down."
+    text: "Every rule that can be paid to pass, licensed around, or opted out of — written down. Export controls, tariffs in place of bans, voluntary verification schemes: if there’s a price on the gate, this bed writes it down."
   - name: Everything else
     title: "Fresh Cuttings"
-    text: "Short posts on the rest of the industry and the rest of the workbench: DevOps, cloud money, AI infrastructure, local compute, and whatever else crosses the desk that week. Snark included; sourcing still applies."
+    text: "Short posts on the rest of the industry and the rest of the workbench: DevOps, cloud money, AI infrastructure, local compute, and whatever else crosses the desk that week. Snark included; every cutting carries its source."
 cuttings:
   - kicker: "The deal that wasn’t"
-    title: "Oracle walked away from ~$7 billion"
-    text: "Oracle reportedly cancelled a ~$7B arrangement that would have given Tencent access to 100,000 chips through Southeast Asian data centres. Read that twice: the remote-compute loophole was big enough to price, and legible enough to kill — once someone looked at it."
+    title: "Oracle reportedly walks away from ~$7 billion"
+    text: "Oracle has reportedly cancelled a five-year, ~$7B deal to lease Tencent up to about 100,000 Nvidia chips in Southeast Asian data centres, after US officials raised concerns. Oracle has not confirmed it. The remote-compute route was legal, big enough to price, and visible enough to stop."
+    source: { who: "Financial Times, via Network World", url: "https://www.networkworld.com/article/4246940/oracle-cancels-7-billion-tencent-ai-chip-deal.html" }
   - kicker: "Compute tourism"
-    title: "Blackwell, available by the hour in Europe"
-    text: "Moonshot AI discussed leasing Blackwell capacity from European data centres. The chips never cross a border; the capability does. Any control regime that only watches shipping lanes is guarding the wrong door."
+    title: "Blackwell, for rent in Europe?"
+    text: "Moonshot AI discussed renting large clusters of Blackwell GPUs from European data centres; no deal has been confirmed. The chips never cross a border; the capability would. That is the gap the US remote-access rule, in force since November 19, now tries to close."
+    source: { who: "CNBC, via EqualOcean", url: "https://www.equalocean.com/news/2026110622357-moonshot-ai-explores-leasing-nvidia-blackwell-capacity-europe-cnbc-reports" }
   - kicker: "Preferred partners"
-    title: "The partner programme is the attack surface"
-    text: "Shanghai Century Li Tong sat on Nvidia’s partner listing; chips it rented out ultimately served Alibaba and Tencent, per The Information. A shareholder tied to Alice Huang’s sister exited in 2024, the company says it has no dealings with her, and Nvidia has since dropped it from the listing. Megaspeed was a Cloud Partner too. The badge that’s supposed to mean “vetted” keeps turning up in these stories."
+    title: "The partner programme keeps turning up"
+    text: "Shanghai Century Litong held Nvidia preferred-cloud-partner status. The Information reported that some chips it and Megaspeed obtained later ran in data centres used by Alibaba and Tencent. Alice Huang’s sister was an early shareholder and reportedly stepped away in 2024; Nvidia’s listing for the company was gone by December 1, the New York Times reported. The badge reads like vetting. It keeps turning up in these stories."
+    source: { who: "The Information, via Korea JoongAng Daily", url: "https://www.koreajoongangdaily.com/business/nvidia-linked-alibaba-to-alice-huang-report/12979793" }
 greenhouse:
-  - label: "Brief 002"
-    title: "The Dec 9 readout"
-    text: "Whatever the House Intelligence Committee chooses to say publicly after its classified session with Huang — and whatever it conspicuously doesn’t."
-  - label: "Brief 003"
-    title: "Lutnick, Dec 17"
-    text: "The Commerce Secretary defends his own rulebook: why Megaspeed ran for two years, and what the February deadline will actually require."
+  - label: "Next up"
+    title: "December 9, if it happens"
+    text: "The House Intelligence chair has asked Huang to testify in a classified session on December 9; Huang has not said publicly whether he will. If it goes ahead: what the committee chooses to say afterwards, and what it conspicuously doesn’t."
+  - label: "Next up"
+    title: "Lutnick, December 17 (scheduled)"
+    text: "The Commerce Secretary is due before Senate Banking, with a subpoena authorised if he doesn’t show: why Megaspeed stayed off the Entity List for about two years after Commerce opened its probe, and what the February 17 licence deadline actually requires."

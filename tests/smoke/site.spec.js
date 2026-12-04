@@ -46,7 +46,7 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   await expect(page.locator(".folder-tab")).toContainText("BRIEF 001");
   await expect(page.locator(".memo-title")).toHaveText(/Briefing memorandum/i);
   await expect(page.locator(".paper-stamp")).toBeVisible();
-  await expect(page.locator(".memo-sources li")).toHaveCount(19);
+  await expect(page.locator(".memo-sources li")).toHaveCount(23);
   // Corrections are shown, not buried: the log lists each fix and the correction tag is visible.
   await expect(page.locator(".memo-updates .u-correction").first()).toBeVisible();
   await expect(page.locator(".memo-updates")).not.toContainText("No corrections since filing");
@@ -84,8 +84,8 @@ test("what-to-watch marks passed dates as done", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-12-10T12:00:00"));
   await page.goto(BRIEF);
   const items = page.locator(".tl-item");
-  await expect(items.filter({ hasText: "The 12-hour closed door" }).locator(".count")).toHaveText("— done");
-  await expect(items.filter({ hasText: "Lutnick testifies" }).locator(".count")).toHaveText("— in 7 days");
+  await expect(items.filter({ hasText: "The 11-hour closed door" }).locator(".count")).toHaveText("— done");
+  await expect(items.filter({ hasText: "Lutnick, scheduled" }).locator(".count")).toHaveText("— in 7 days");
 });
 
 test("links shared from the old single-page site land on the same spot", async ({ page }) => {
