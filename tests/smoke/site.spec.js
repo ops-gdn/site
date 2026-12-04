@@ -23,6 +23,11 @@ async function expectClean(page, seen) {
   // A 0.35deg tilt on the 5000px memo once gave phones a 20px sideways scroll. Two fixes
   // now stand in the way (no tilt, folder clips overflow); with both undone this fails at 20.
   expect(overflow, "horizontal overflow (px)").toBeLessThanOrEqual(0);
+  // Every heading keeps a gutter. Padding shorthands on .front and section.block once
+  // zeroed .wrap's side padding, so phone text touched the screen edge; nothing else failed.
+  const minLeft = await page.evaluate(() => Math.min(...[...document.querySelectorAll("main h1, main h2")]
+    .filter((h) => h.offsetParent).map((h) => h.getBoundingClientRect().left)));
+  expect(minLeft, "smallest heading left edge (px)").toBeGreaterThanOrEqual(12);
 }
 
 test("front page leads with the latest brief and links into it", async ({ page }) => {
