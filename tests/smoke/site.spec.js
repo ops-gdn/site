@@ -46,8 +46,10 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   await expect(page.locator(".folder-tab")).toContainText("BRIEF 001");
   await expect(page.locator(".memo-title")).toHaveText(/Briefing memorandum/i);
   await expect(page.locator(".paper-stamp")).toBeVisible();
-  await expect(page.locator(".memo-sources li")).toHaveCount(9);
-  await expect(page.locator(".memo-updates")).toContainText("No corrections since filing");
+  await expect(page.locator(".memo-sources li")).toHaveCount(19);
+  // Corrections are shown, not buried: the log lists each fix and the correction tag is visible.
+  await expect(page.locator(".memo-updates .u-correction").first()).toBeVisible();
+  await expect(page.locator(".memo-updates")).not.toContainText("No corrections since filing");
   await expectClean(page, seen);
 });
 
@@ -72,7 +74,7 @@ test("YouTube is contacted only after the reader presses play", async ({ page })
   await page.waitForLoadState("networkidle");
   expect([...seen.hosts].some((h) => h.includes("youtube"))).toBe(false);
   await page.locator(".vrow").nth(1).click();
-  await expect(page.locator("[data-facade-title]")).toHaveText("How Banned Nvidia Chips Allegedly Reach China");
+  await expect(page.locator("[data-facade-title]")).toHaveText("Smuggled or Rented? How Banned Nvidia Chips Allegedly Reach China");
   await page.locator("[data-facade]").click();
   await expect(page.locator("[data-player] iframe")).toHaveAttribute("src", /youtube-nocookie\.com\/embed\/2AOvKwVg3sI/);
 });
@@ -97,7 +99,9 @@ test("download serves the same brief as the page", async ({ request }) => {
   const res = await request.get(BRIEF + "brief.md");
   expect(res.status()).toBe(200);
   const md = await res.text();
-  expect(md).toContain("**136,000+ advanced Nvidia GPUs**");
+  expect(md).toContain("**Around 136,000 Nvidia GPUs**");
+  // Corrections travel with the download, so a copy passed around carries its own fixes.
+  expect(md).toContain("(correction)");
   expect(md).toContain("(link pending)");
 });
 
