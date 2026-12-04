@@ -11,7 +11,7 @@ whoami: "anonymous. fact seeker. truth finder. the garden tends itself."
 beds:
   - name: Oversight
     title: "On the Record"
-    text: "Hearings, testimony, and the distance between the two. When an executive testifies, we read the record closely — transcript when there is one — — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
+    text: "Hearings, testimony, and the distance between the two. When an executive testifies, we read the record closely — transcript when there is one — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
   - name: Supply chains
     title: "Follow the Hardware"
     text: "Chips are physical. They have serial numbers, shipping routes, collateral filings, and price tags. We follow the metal — GPUs, servers, data centres — because paper compliance and physical reality keep turning out to be different countries."
