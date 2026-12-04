@@ -90,6 +90,8 @@ videos:
     by: "MS NOW"
     meta: "Dec 1 · The ~400 servers"
     text: "The New York Times’ December 1 reporting — H100, H200 and Blackwell servers across Inner Mongolia, Shanghai and Anhui — as covered on MS NOW."
+videos_intro: "Independent walk-throughs — filings, serials, and routes, on camera."
+watch_intro: "Dates that decide whether this stays a compliance story or becomes an enforcement one."
 watch:
   - date: 2026-12-01
     title: "The 11-hour closed door"

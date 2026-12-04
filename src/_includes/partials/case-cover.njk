@@ -11,7 +11,8 @@
   <{{ coverTag }} class="case-head"><a class="headline-link" href="{{ coverHref }}" data-open-folder>{{ cb.data.headline }} <em>{{ cb.data.headline_em }}</em></a></{{ coverTag }}>
   <p class="case-dek">{{ cb.data.dek | md | safe }}</p>
   <div class="case-grid{% if not cb.data.cartoon %} no-art{% endif %}">
-    {%- if cb.data.cartoon %}
+    {#- ifAsync: the image shortcode is async (see the note in brief.njk). -#}
+    {%- ifAsync cb.data.cartoon %}
     <figure class="case-print">
       <span class="clip" aria-hidden="true"></span>
       {% image "/briefs/" + cb.fileSlug + "/" + cb.data.cartoon.src, cb.data.cartoon.alt, "(min-width: 920px) 560px, 90vw", "", coverEager %}

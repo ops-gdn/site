@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 
+// Most tests read Brief 001 because it has every part (cartoon, videos). The front page
+// shows the newest brief, so its tests use LATEST and must move when a brief is added.
 const BRIEF = "/briefs/001-huang-hearing/";
+const LATEST = "/briefs/002-curves-not-rsa/";
 
 // Collects what the page actually did: console errors, failed requests, and every host it
 // talked to. A page can render and still fail all three.
@@ -33,12 +36,16 @@ async function expectClean(page, seen) {
 test("front page is the latest brief's closed folder and links into it", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("136,000 chips.");
+  await expect(page.locator("h1")).toContainText("The rumor said RSA.");
+  // No cartoon on this brief: on a wide, tall screen its bottom line fills the right half,
+  // which otherwise sat empty (Brief 002 was the first without art).
+  const vp = page.viewportSize();
+  if (vp.width >= 1100 && vp.height >= 940) await expect(page.locator(".case-front .slip")).toBeVisible();
   // Just the folder: the drawer, beds and about moved to their own pages.
   await expect(page.locator(".drawer-item, #beds, #about")).toHaveCount(0);
   await expectClean(page, seen);
   await page.locator("h1 a").click();
-  await expect(page).toHaveURL(new RegExp(BRIEF));
+  await expect(page).toHaveURL(new RegExp(LATEST));
 });
 
 // Header on top, garden below for the reading: the front page's case file and each
@@ -123,7 +130,7 @@ test("the front-page cover swings open, then the brief arrives already open", as
   await page.goto("/");
   await page.locator(".case .case-btn").click();
   await expect(page.locator(".case")).toHaveClass(/is-opening/);
-  await page.waitForURL(/\/briefs\/001-huang-hearing\/#folder$/);
+  await page.waitForURL(new RegExp(LATEST + "#folder$"));
   await expect(page.locator("html")).toHaveAttribute("data-folder", "open");
   await expect(page.locator(".folder[data-folder]")).toHaveClass(/is-open/);
 });
@@ -167,7 +174,9 @@ test("the front page fits one screen, no vertical scroll", async ({ page }, info
 
 test("the drawer and the about page hold what left the front page", async ({ page }) => {
   await page.goto("/briefs/");
-  await expect(page.locator(".drawer-item")).toHaveCount(1);
+  // Every brief, newest first.
+  await expect(page.locator(".drawer-item")).toHaveCount(2);
+  await expect(page.locator(".drawer-item a").first()).toHaveAttribute("href", new RegExp(LATEST));
   await page.goto("/about/");
   await expect(page.locator("h1")).toHaveText("What grows here");
   await expect(page.locator("#beds .desk")).toHaveCount(4);
@@ -286,5 +295,19 @@ test("on a brief the header shrinks to a pinned bar, and Top brings the reader b
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   await expect(page.locator(".wordmark")).toBeFocused();
   await expect(toTop).toBeHidden();
+  await expectClean(page, seen);
+});
+
+// The first brief with an older one under it (002) rendered that older folder half-built:
+// the cover partial's async image shortcode sat inside a plain {% if %}, so Nunjucks dropped
+// the cover and the closing tags after it. The section subtitles were also Brief 001's.
+test("a newer brief keeps the older one closed in the drawer, with its own subtitles", async ({ page }) => {
+  const seen = watch(page);
+  await page.goto(LATEST);
+  const older = page.locator(".garden-next .case-small");
+  await expect(older.locator(".case-btn")).toHaveAttribute("href", BRIEF + "#folder");
+  await expect(older.locator(".case-print img")).toHaveCount(1);
+  await expect(page.locator("#watch .no")).toHaveText("PLOT 02");
+  await expect(page.locator("#watch .sec-head p")).not.toContainText("enforcement");
   await expectClean(page, seen);
 });

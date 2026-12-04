@@ -124,12 +124,16 @@ bodyClass: brief-page
     </div>
   </div>
 
-  {%- if videos and videos.length %}
+  {#- Plots are numbered in the order they appear, so a brief without videos doesn't skip
+      from the folder to PLOT 03. The subtitles are per brief: these sections once carried
+      Brief 001's wording ("compliance story or … enforcement one") onto every brief. -#}
+  {%- set plot = 1 %}
+  {%- if videos and videos.length %}{% set plot = plot + 1 %}
   <section class="block wrap" id="videos">
     <div class="sec-head">
-      <span class="no">PLOT 02</span>
+      <span class="no">PLOT {{ plot | pad2 }}</span>
       <h2>Watch the verification</h2>
-      <p>Independent walk-throughs — filings, serials, and routes, on camera.</p>
+      <p>{{ videos_intro or "Independent walk-throughs, on camera." }}</p>
     </div>
     <div class="vplayer">
       <div class="ratio" data-player>
@@ -155,12 +159,12 @@ bodyClass: brief-page
   </section>
   {%- endif %}
 
-  {%- if watch and watch.length %}
+  {%- if watch and watch.length %}{% set plot = plot + 1 %}
   <section class="block wrap" id="watch">
     <div class="sec-head">
-      <span class="no">PLOT 03</span>
+      <span class="no">PLOT {{ plot | pad2 }}</span>
       <h2>What to watch</h2>
-      <p>Dates that decide whether this stays a compliance story or becomes an enforcement one.</p>
+      <p>{{ watch_intro or "The dates that decide what happens next." }}</p>
     </div>
     <ol class="tl">
       {%- for w in watch %}
@@ -174,10 +178,10 @@ bodyClass: brief-page
   </section>
   {%- endif %}
 
-  {%- if quotes and quotes.length %}
+  {%- if quotes and quotes.length %}{% set plot = plot + 1 %}
   <section class="block wrap" id="snark">
     <div class="sec-head">
-      <span class="no">PLOT 04</span>
+      <span class="no">PLOT {{ plot | pad2 }}</span>
       <h2>The Snark Desk</h2>
       <p>Commentary policy: the record is funnier than anything we could invent. Verbatim.</p>
     </div>
@@ -207,7 +211,10 @@ bodyClass: brief-page
     {% gardenBg %}
     <div class="wrap">
       <h2 class="next-label" id="next-h">{{ "Next in the drawer" if older else "End of the drawer" }}</h2>
-      {%- if older %}
+      {#- ifAsync, not if: the cover below runs the async image shortcode, and inside a plain
+          if Nunjucks silently drops its output and the tags after it. The first page with an
+          older brief (002) shipped a half-closed folder that only html-validate caught. -#}
+      {%- ifAsync older %}
       <article class="case case-small" data-case aria-label="Brief {{ older.data.number | pad3 }}">
         <div class="folder-tab" aria-hidden="true"><span>BRIEF {{ older.data.number | pad3 }}</span><span class="tab-sub">{{ older.data.venue | upper }}</span></div>
         <div class="case-under" aria-hidden="true">

@@ -674,6 +674,15 @@ body.one-screen .case-grid.no-art{display:none}
   body.one-screen .case-print{display:block; transform:rotate(1.4deg)}
 }
 @media (max-width:1099px), (max-height:699px){ body.one-screen .case-print{display:none} }
+/* A brief without a cartoon (002 was the first) kept the two-column grid with nothing in
+   the right half. Its bottom line takes the cartoon's place where the screen is tall enough
+   to hold it without scrolling; otherwise the cover is one column. */
+@media (min-width:1100px) and (min-height:700px){ body.one-screen .case-front:has(.case-grid.no-art){display:block} }
+@media (min-width:1100px) and (min-height:940px){
+  body.one-screen .case-front:has(.case-grid.no-art){display:grid}
+  body.one-screen .case-grid.no-art, body.one-screen .case-grid.no-art .slip{display:block}
+  body.one-screen .case-grid.no-art .slip{transform:rotate(1deg)}
+}
 @media (max-width:620px){
   body.one-screen .strip, body.one-screen .dateline > span{display:none}
   body.one-screen .dateline{border-top:0; margin-top:2px}
