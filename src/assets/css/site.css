@@ -34,7 +34,7 @@ html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--soil); color:var(--ink);
   font-family:"Libre Franklin","Helvetica Neue",Arial,sans-serif;
-  font-size:17.5px; line-height:1.6;
+  font-size:1.09375rem; line-height:1.6; /* 17.5px, in rem so the text-size setting scales it */
   -webkit-font-smoothing:antialiased;
   }
 ::selection{background:var(--green); color:var(--on-green)}
@@ -698,3 +698,76 @@ body.one-screen .tagline{max-width:62ch}
 /* Jumping to a section focuses its heading (tabindex=-1 from the anchor plugin), and
    Chrome drew a focus box around it. Headings aren't controls; links keep their rings. */
 h2[tabindex="-1"]:focus, h2[tabindex="-1"]:focus-visible{outline:none}
+
+/* ---------- reading settings ----------
+   Readers choose colours and text size (header, "Aa"). Light is the default stylesheet
+   above; the others only swap tokens, so every component follows without its own rules.
+   Dark is the site's original look. Text size scales the root, and with it every rem. */
+.vh{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+/* The panel hangs from the whole header row, not from the button: on phones the button
+   wrapped to the left edge and a panel aligned to it opened 196px off the screen. */
+.reading-prefs{position:static; margin-left:4px}
+.dateline{position:relative}
+.reading-prefs summary{list-style:none; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:40px; padding:0 10px;
+  border:1px solid var(--line-strong); font-weight:800; font-size:.9rem; color:var(--ink); background:var(--panel)}
+.reading-prefs summary::-webkit-details-marker{display:none}
+.reading-prefs summary:hover, .reading-prefs[open] summary{border-color:var(--green); color:var(--green)}
+.reading-prefs summary:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+.prefs-panel{position:absolute; right:0; top:100%; z-index:45; width:min(260px, calc(100vw - 32px)); background:var(--panel); color:var(--ink);
+  border:1px solid var(--line-strong); box-shadow:var(--shadow); padding:12px 14px; font-family:"Libre Franklin",Arial,sans-serif; letter-spacing:0; text-transform:none}
+.prefs-panel fieldset{border:0; margin:0 0 10px; padding:0}
+.prefs-panel legend{font-family:"IBM Plex Mono",monospace; font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); padding:0; margin-bottom:4px}
+.prefs-panel label{display:flex; align-items:center; gap:10px; min-height:40px; font-size:.95rem; cursor:pointer}
+.prefs-panel input{width:18px; height:18px; min-height:0; margin:0; accent-color:var(--green)}
+.prefs-note{margin:2px 0 0; font-size:.78rem; color:var(--ink-3)}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --soil:#070a07; --soil-2:#0b100b; --panel:#0e140e; --panel-2:#121a12;
+  --ink:#e7f2e1; --ink-2:#a9bda1; --ink-3:#8a9c83;
+  --line:#22331f; --line-strong:#3d5a38;
+  --green:#3dff7c; --green-dim:#1d5c33; --amber:#ffb000; --red:#ff5347;
+  --bluf-bg:#0d130c; --focus:#3dff7c; --shadow:0 18px 44px rgba(0,0,0,.6);
+  --on-green:#04140a; --glass:rgba(7,10,7,.84);
+}
+/* Black on white, solid rules, no grey text: for low vision and bright rooms. The paper
+   sheets keep their colour but lose their grey ink. */
+:root[data-theme="contrast"]{
+  --soil:#fff; --soil-2:#fff; --panel:#fff; --panel-2:#fff;
+  --ink:#000; --ink-2:#000; --ink-3:#000;
+  --line:#000; --line-strong:#000;
+  --green:#00481d; --amber:#5a3300; --red:#8a0000;
+  --bluf-bg:#fff; --focus:#000; --glass:#fff;
+  --paper-ink-2:#1f1c16;
+}
+:root[data-size="l"]{font-size:112.5%}
+:root[data-size="xl"]{font-size:125%}
+@media print{ .reading-prefs{display:none !important} }
+
+/* ---------- sticky header (see site.js) and back to top ---------- */
+header.mast{position:sticky; top:calc(-1 * var(--mast-collapse, 0px)); z-index:30; background:var(--soil)}
+body.one-screen header.mast{position:static}
+header.mast.is-stuck{box-shadow:0 6px 18px rgba(30,25,15,.14)}
+html{scroll-padding-top:calc(var(--bar-h, 0px) + 12px)}
+.toc{top:calc(var(--bar-h, 0px) + 16px)}
+/* Pinned, the row swaps the date for a small wordmark, at the same height. */
+.mini-mark{display:none; align-items:center; gap:.3em; min-height:40px; font-family:"Libre Franklin",Arial,sans-serif; font-weight:900; font-size:1.05rem; letter-spacing:-.01em; text-transform:uppercase; text-decoration:none; color:var(--ink)}
+.mini-mark .grn{color:var(--green)}
+header.mast.is-stuck .dateline > span{display:none}
+header.mast.is-stuck .mini-mark{display:inline-flex}
+/* Phones: the nav row alone, small enough to share one line with "Aa", so the pinned bar
+   is one row. The filing date is on the memo itself. */
+@media (max-width:620px){
+  .dateline > span, header.mast.is-stuck .mini-mark{display:none}
+  .dateline{border-top:0; margin-top:6px; flex-wrap:nowrap; gap:0}
+  /* In px, not rem: the text-size setting is for reading, and at "Larger" the nav wrapped
+     to two rows and doubled the pinned bar. On the narrowest phones it scrolls sideways
+     rather than wrap. */
+  nav.sections{margin-left:0; gap:0; flex-wrap:nowrap; min-width:0; overflow-x:auto; scrollbar-width:none}
+  nav.sections a{font-size:12px; padding:8px 6px; white-space:nowrap}
+  .reading-prefs{margin-left:auto}
+  .reading-prefs summary{font-size:14px}
+}
+.to-top{position:fixed; right:16px; bottom:16px; z-index:40; min-height:44px; padding:0 16px; border:1px solid var(--line-strong); background:var(--panel); color:var(--ink);
+  font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.82rem; cursor:pointer; box-shadow:var(--shadow)}
+.to-top:hover{border-color:var(--green); color:var(--green)}
+@media print{ .to-top{display:none !important} }

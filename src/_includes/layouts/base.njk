@@ -40,6 +40,14 @@
     else if (!matchMedia("(prefers-reduced-motion: reduce)").matches && (!location.hash || location.hash === "#folder")) state = "closed";
   } catch (e) { state = "open"; }
   d.setAttribute("data-folder", state);
+  /* Reading settings, applied here for the same reason: set after paint, a reader who
+     chose dark would get a flash of white on every page. Only known values are applied,
+     so a stale or hand-edited entry falls back to the default instead of a broken page. */
+  try {
+    var t = localStorage.getItem("gdn-theme"), z = localStorage.getItem("gdn-size");
+    if (t === "dark" || t === "contrast") d.setAttribute("data-theme", t);
+    if (z === "l" || z === "xl") d.setAttribute("data-size", z);
+  } catch (e) { /* storage blocked: defaults */ }
 })();
 </script>
 <link rel="stylesheet" href="/assets/css/site.css">
@@ -63,6 +71,7 @@
       <p class="tagline"><b>{{ site.host }}</b> — real reporting, not slop. Sourced briefs on the tech and power issues that land on ordinary people: bottom line up front, receipts attached, snark earned.</p>
     </div>
     <div class="dateline">
+      <a class="mini-mark" href="/" tabindex="-1" aria-hidden="true">DevOps <span class="grn">Garden</span></a>
       {%- set latest = collections.briefs | last %}
       {#- A date under a news masthead reads as today's, so say what it is. #}
       <span>{{ (("FILED · " + (date | shortDate)) if number else ("LATEST BRIEF · " + (latest.data.date | shortDate))) | upper }}</span>
@@ -73,6 +82,26 @@
         <a href="/about/"{% if page.url == "/about/" %} aria-current="page"{% endif %}>About</a>
         <a href="/feed.xml">Feed</a>
       </nav>
+      {#- Hidden until site.js wires it up: without the script the choices would do nothing,
+          and a control that silently does nothing is worse than none. #}
+      <details class="reading-prefs" data-prefs hidden>
+        <summary><span aria-hidden="true">Aa</span><span class="vh">Reading settings</span></summary>
+        <div class="prefs-panel">
+          <fieldset>
+            <legend>Colours</legend>
+            <label><input type="radio" name="gdn-theme" value="light"> Light</label>
+            <label><input type="radio" name="gdn-theme" value="dark"> Dark</label>
+            <label><input type="radio" name="gdn-theme" value="contrast"> High contrast</label>
+          </fieldset>
+          <fieldset>
+            <legend>Text size</legend>
+            <label><input type="radio" name="gdn-size" value="m"> Standard</label>
+            <label><input type="radio" name="gdn-size" value="l"> Large</label>
+            <label><input type="radio" name="gdn-size" value="xl"> Larger</label>
+          </fieldset>
+          <p class="prefs-note" data-prefs-note>Saved in this browser only. No cookie.</p>
+        </div>
+      </details>
     </div>
   </div>
 </header>
@@ -86,7 +115,7 @@
     <div>
       <p><strong>{{ site.name }}</strong> — {{ site.host }}. {{ site.mission }}</p>
       <p>This site is an independent summary of public reporting and public testimony. It is not affiliated with any government body, committee, or company named in it.</p>
-      <p class="fine">NO COOKIES · NO TRACKERS · FONTS SERVED FROM THIS SITE · VIDEOS EMBED FROM YOUTUBE ONLY WHEN YOU PRESS PLAY · HOSTED ON GITHUB PAGES, WHICH LOGS VISITOR IP ADDRESSES<br>THE GARDEN PHOTO IS A GENERATED IMAGE (FLUX.1 SCHNELL, RUN LOCALLY), NOT A REAL PLACE<br>$ uptime: grown, not generated</p>
+      <p class="fine">NO COOKIES · NO TRACKERS · READING SETTINGS STAY IN YOUR BROWSER · FONTS SERVED FROM THIS SITE · VIDEOS EMBED FROM YOUTUBE ONLY WHEN YOU PRESS PLAY · HOSTED ON GITHUB PAGES, WHICH LOGS VISITOR IP ADDRESSES<br>THE GARDEN PHOTO IS A GENERATED IMAGE (FLUX.1 SCHNELL, RUN LOCALLY), NOT A REAL PLACE<br>$ uptime: grown, not generated</p>
     </div>
     <div>
       <p class="fine">THE GARDEN<br>
@@ -98,6 +127,8 @@
     </div>
   </div>
 </footer>
+{#- Hidden until site.js shows it, after the reader has scrolled a long way down. #}
+<button class="to-top" type="button" data-to-top hidden><span aria-hidden="true">↑</span> Top</button>
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

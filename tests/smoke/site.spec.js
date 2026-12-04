@@ -41,9 +41,9 @@ test("front page is the latest brief's closed folder and links into it", async (
   await expect(page).toHaveURL(new RegExp(BRIEF));
 });
 
-// Dark header on top, garden below for the reading: the front page's case file and
-// each brief's open folder both sit in a .garden band with a decorative photo.
-test("the reading areas sit in the garden, under the dark header", async ({ page }) => {
+// Header on top, garden below for the reading: the front page's case file and each
+// brief's open folder both sit in a .garden band with a decorative photo.
+test("the reading areas sit in the garden, under the header", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("header.mast")).toBeVisible();
   const photo = page.locator(".garden-hero .garden-photo");
@@ -203,4 +203,88 @@ test("feed, standards and 404 are in place", async ({ page, request }) => {
   await expect(page.locator("h1")).toHaveText("Standards");
   const missing = await request.get("/no-such-page/");
   expect(missing.status()).toBe(404);
+});
+
+// Reading settings must change what is on screen and survive a page load. The saved
+// choice is applied by the head script before paint; if only site.js applied it, a dark
+// reader would see a white flash first, so the attribute is checked straight after load.
+test("reading settings change colours and text size, and stick", async ({ page }) => {
+  const seen = watch(page);
+  await page.goto(BRIEF);
+  const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  const textPx = () => page.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".sheet-overview .memo-body p")).fontSize));
+  expect(await bg()).toBe("rgb(251, 250, 246)");
+  const standard = await textPx();
+  const prefs = page.locator(".reading-prefs");
+  await prefs.locator("summary").click();
+  // The panel must open on screen. On phones it once opened 196px off the left edge,
+  // because the button wraps there and the panel was aligned to the button.
+  const box = await prefs.locator(".prefs-panel").boundingBox();
+  expect(box.x, "panel left edge").toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width, "panel right edge").toBeLessThanOrEqual(page.viewportSize().width);
+  await prefs.getByLabel("Dark", { exact: true }).check();
+  await prefs.getByLabel("Larger", { exact: true }).check();
+  expect(await bg()).toBe("rgb(7, 10, 7)");
+  expect(await textPx()).toBeGreaterThanOrEqual(standard * 1.2);
+  // After the size change the header must still pin just its nav row, one row tall. It
+  // pinned the wrong slice (stale measurement), and on phones the nav wrapped to two rows.
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect.poll(async () => (await page.locator("nav.sections").boundingBox()).y).toBeLessThan(40);
+  expect((await page.locator(".dateline").boundingBox()).height, "pinned bar height").toBeLessThan(80);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.goto("/about/");
+  expect(await page.evaluate(() => document.documentElement.getAttribute("data-theme"))).toBe("dark");
+  expect(await bg()).toBe("rgb(7, 10, 7)");
+  await prefs.locator("summary").click();
+  await expect(prefs.getByLabel("Dark", { exact: true })).toBeChecked();
+  await prefs.getByLabel("High contrast").check();
+  expect(await bg()).toBe("rgb(255, 255, 255)");
+  await prefs.getByLabel("Light", { exact: true }).check();
+  await prefs.getByLabel("Standard").check();
+  expect(await bg()).toBe("rgb(251, 250, 246)");
+  // Back to the default leaves no attribute behind.
+  expect(await page.evaluate(() => [document.documentElement.getAttribute("data-theme"), document.documentElement.getAttribute("data-size")])).toEqual([null, null]);
+  await page.keyboard.press("Escape");
+  await expect(prefs).not.toHaveAttribute("open", "");
+  await expectClean(page, seen);
+});
+
+// The header pins only its nav row, and nothing changes height while scrolling, so the
+// reader's place on the page never jumps. Jump links must land below the pinned bar.
+test("on a brief the header shrinks to a pinned bar, and Top brings the reader back", async ({ page }) => {
+  const seen = watch(page);
+  await page.goto(BRIEF);
+  const toTop = page.locator("[data-to-top]");
+  await expect(toTop).toBeHidden();
+  const mastH = () => page.evaluate(() => document.querySelector("header.mast").offsetHeight);
+  const before = await mastH();
+  await page.evaluate(() => window.scrollTo(0, 3000));
+  await expect(page.locator("header.mast")).toHaveClass(/is-stuck/);
+  expect(await mastH(), "header height while pinned").toBe(before);
+  const nav = await page.locator("nav.sections").boundingBox();
+  expect(nav.y, "nav pinned at the top").toBeGreaterThanOrEqual(0);
+  expect(nav.y, "nav pinned at the top").toBeLessThan(40);
+  await expect(page.locator(".whoami")).not.toBeInViewport();
+  // Flex items drop the space between them; the small wordmark once read DEVOPSGARDEN.
+  if (page.viewportSize().width > 620) {
+    const gap = await page.locator(".mini-mark").evaluate((a) => {
+      const r = document.createRange(); r.selectNodeContents(a.firstChild);
+      return a.querySelector(".grn").getBoundingClientRect().left - r.getBoundingClientRect().right;
+    });
+    expect(gap, "space between DevOps and Garden (px)").toBeGreaterThan(3);
+  }
+  // A jump link lands with its heading clear of the bar.
+  await page.goto(BRIEF + "#sources");
+  await expect.poll(async () => {
+    const bar = await page.evaluate(() => document.querySelector(".dateline").getBoundingClientRect().bottom);
+    const h = await page.evaluate(() => document.getElementById("sources").getBoundingClientRect().top);
+    return h - bar;
+  }, { message: "sources heading below the pinned bar" }).toBeGreaterThanOrEqual(0);
+  await expect(toTop).toBeVisible();
+  await toTop.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator(".wordmark")).toBeFocused();
+  await expect(toTop).toBeHidden();
+  await expectClean(page, seen);
 });

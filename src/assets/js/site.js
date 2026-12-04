@@ -132,6 +132,80 @@
     }
   }
 
+  /* Reading settings. The head script already applied the saved choice; this ticks the
+     matching boxes and saves changes. Default values remove the attribute rather than
+     set it, so the default look is the plain stylesheet with nothing layered on. */
+  var prefs = document.querySelector("[data-prefs]");
+  if (prefs) {
+    var note = prefs.querySelector("[data-prefs-note]");
+    [["gdn-theme", "data-theme", "light"], ["gdn-size", "data-size", "m"]].forEach(function (p) {
+      var current = root.getAttribute(p[1]) || p[2];
+      prefs.querySelectorAll('input[name="' + p[0] + '"]').forEach(function (input) {
+        input.checked = input.value === current;
+        input.addEventListener("change", function () {
+          if (input.value === p[2]) root.removeAttribute(p[1]); else root.setAttribute(p[1], input.value);
+          // A new text size moves everything that was measured (the pinned header's
+          // offset, the folder cover's height). They all re-measure on resize; without
+          // this the wrong part of the header stayed pinned until the window changed.
+          window.dispatchEvent(new Event("resize"));
+          try { localStorage.setItem(p[0], input.value); }
+          catch (e) { note.textContent = "This browser won't save it, so it lasts for this page only."; }
+        });
+      });
+    });
+    document.addEventListener("click", function (e) { if (prefs.open && !prefs.contains(e.target)) prefs.open = false; });
+    prefs.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && prefs.open) { prefs.open = false; prefs.querySelector("summary").focus(); }
+    });
+    prefs.hidden = false;
+  }
+
+  /* Sticky header that shrinks: the header is position:sticky with a negative top equal to
+     the height above its nav row, so the wordmark and tagline scroll away and the nav row
+     stays pinned. Nothing changes height as you scroll. A header that resized itself would
+     shorten the page under the reader, move the scroll position, and could flip back and
+     forth at the threshold. The one-screen front page never scrolls, so it is left alone. */
+  var mast = document.querySelector("header.mast");
+  if (mast && !document.body.classList.contains("one-screen")) {
+    var dateline = mast.querySelector(".dateline");
+    var collapse = 0;
+    var fitMast = function () {
+      collapse = dateline.offsetTop;
+      mast.style.setProperty("--mast-collapse", collapse + "px");
+      // Jump links and the contents panel must clear the pinned bar, or headings land under it.
+      root.style.setProperty("--bar-h", dateline.offsetHeight + "px");
+      onStick();
+    };
+    var stickPending = false;
+    var onStick = function () {
+      stickPending = false;
+      mast.classList.toggle("is-stuck", collapse > 0 && mast.getBoundingClientRect().top <= -collapse + 1);
+    };
+    window.addEventListener("scroll", function () { if (!stickPending) { stickPending = true; requestAnimationFrame(onStick); } }, { passive: true });
+    window.addEventListener("resize", fitMast);
+    // The webfont changes the wordmark's height after first layout; measure again then.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMast);
+    fitMast();
+  }
+
+  /* Back to top, once the reader is well down a long page. Focus goes to the wordmark,
+     so a keyboard reader starts again from the top too, not from the bottom of the page. */
+  var toTop = document.querySelector("[data-to-top]");
+  if (toTop) {
+    var topPending = false;
+    var showTop = function () {
+      topPending = false;
+      toTop.hidden = window.scrollY < window.innerHeight * 1.5;
+    };
+    window.addEventListener("scroll", function () { if (!topPending) { topPending = true; requestAnimationFrame(showTop); } }, { passive: true });
+    toTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      var mark = document.querySelector(".wordmark");
+      if (mark) mark.focus({ preventScroll: true });
+    });
+    showTop();
+  }
+
   /* Closed case files elsewhere (front page, next in the drawer): the cover swings open
      onto the sheet beneath, then the brief loads with its folder already open. A
      modified click (new tab, etc.) or reduced motion just follows the link. */
