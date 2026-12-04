@@ -15,11 +15,13 @@ bodyClass: brief-page
     <h1 class="headline">{{ headline }} <em>{{ headline_em }}</em></h1>
     <p class="dek">{{ dek | md | safe }}</p>
 
-    <div class="hero-grid">
+    <div class="hero-grid{% if not cartoon %} no-art{% endif %}">
+      {%- if cartoon %}
       <figure class="cartoon">
         <div class="frame">{% image cartoon.src, cartoon.alt, "(min-width: 920px) 700px, 100vw", "", true %}</div>
         <figcaption>{{ cartoon.caption | md | safe }}</figcaption>
       </figure>
+      {%- endif %}
 
       <aside class="bluf" aria-label="Bottom line up front">
         <div class="termbar"><span class="d"></span><span class="d"></span><span class="d g"></span><span>gardener@garden: ~/briefs/{{ no }} — bluf</span></div>
@@ -184,7 +186,7 @@ bodyClass: brief-page
     <div class="sec-head">
       <span class="no">PLOT 04</span>
       <h2>The Snark Desk</h2>
-      <p>Commentary policy: the record is funnier than anything we could invent. Verbatim.</p>
+      <p>{{ quotes_note or "Commentary policy: the record is funnier than anything we could invent. Verbatim." }}</p>
     </div>
     <div class="snark-grid">
       {%- for q in quotes %}

@@ -91,6 +91,13 @@ for (const d of briefDirs) {
   if (!firstFinding) errors.push(`briefs/${d.name}: no Key findings list on the page`);
   else if (!md.replace(/\*\*/g, "").replace(/\s+/g, " ").includes(firstFinding.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").slice(0, 25)))
     errors.push(`briefs/${d.name}: brief.md does not contain the page's first finding ("${firstFinding}…")`);
+  // A brief with a cartoon must ship it as its social card. The first rebuild defined the
+  // card helper and never called it, so shared links showed no picture and nothing failed.
+  if (page.includes('<figure class="cartoon">')) {
+    const og = page.match(/<meta property="og:image" content="https:\/\/dev\.ops\.gdn([^"]+)"/)?.[1];
+    if (!og) errors.push(`briefs/${d.name}: has a cartoon but no og:image`);
+    else if (!resolve(og)) errors.push(`briefs/${d.name}: og:image ${og} is not in the build`);
+  }
   const pending = (page.match(/class="pending"/g) || []).length;
   if (pending) warnings.push(`briefs/${d.name}: ${pending} source(s) shown as "link pending"`);
 }

@@ -60,12 +60,6 @@ export default function (eleventyConfig) {
     return Image.generateHTML(meta, attrs);
   });
 
-  // Social cards need a JPEG: several link unfurlers still drop WebP/AVIF silently.
-  eleventyConfig.addAsyncShortcode("ogImage", async function (src) {
-    const input = path.join(path.dirname(this.page.inputPath), src);
-    const meta = await Image(input, { widths: [1200], formats: ["jpeg"], outputDir: "_site/assets/img/", urlPath: "/assets/img/" });
-    return SITE_URL + meta.jpeg[0].url;
-  });
 
   // The memo body as authored, minus front matter, for the downloadable .md. Read from
   // disk rather than re-typed, so the download can't drift from the page (the old
