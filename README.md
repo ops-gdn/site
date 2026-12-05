@@ -1,6 +1,6 @@
 # DevOps Garden
 
-Real reporting, not slop. Sourced briefs on the tech and power issues that land on ordinary people, written the way staffers get them: bottom line up front, key findings, background, what is established and what is not, gaps, what to watch, receipts.
+Real reporting. Sourced briefs on the tech and power issues that land on ordinary people, written the way staffers get them: bottom line up front, key findings, background, what is established and what is not, gaps, what to watch, receipts.
 
 Live at **https://dev.ops.gdn**.
 
