@@ -13,13 +13,17 @@ A briefing memorandum, in a fixed shape: bottom line up front, key findings, bac
 
 ## Where facts come from
 
-From the public record: hearing testimony, court filings and indictments, regulatory rules, company statements, and named reporting by outlets that publish under their own names. Every source is listed on the brief that relies on it.
+From the public record: hearing testimony, court filings and indictments, regulatory rules, company filings and statements, licence texts, official statistics, and named reporting by outlets that publish under their own names. Every source is listed on the brief that relies on it. Where a document is in another language, a quote from it is marked as our translation.
 
 A source marked **link pending** is named but not yet linked on the page. It stays marked until someone has checked the link points at what the brief says it does. We would rather show that gap than hide it.
 
 ## Established, and not established
 
 Every brief separates what the record establishes from what it does not. "Not established" is not a softer way of saying "probably true". It means the evidence we can point to does not show it, and the brief will not imply otherwise.
+
+## Our own numbers
+
+Some figures in a brief are ours: a sum across company filings, a series from official trade statistics, a count of licence clauses, a check of a certificate chain. Each one says "our calculation" or "we checked", links the data it comes from, and states the method in the text, so anyone can redo it. It also says what the number does not show. A spike in exports is not proof of smuggling, and the brief will say so next to the spike.
 
 ## Quotes
 
