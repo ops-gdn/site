@@ -9,10 +9,14 @@ venue: "Senate Banking Committee"
 stamp: "On the record"
 # Shown in the folder footer. Says what is NOT alleged, so a skim of the snark can't be read as a charge.
 disclaimer: "Nvidia, Megaspeed and Alice Huang have not been charged in the matters described. Megaspeed denies wrongdoing; China has denied the spy allegations."
-last_checked: 2026-12-04
+last_checked: 2026-12-05
 # Newest first. Each entry: { date, kind: correction|update, text }. An empty list renders as
 # "No corrections", which is a claim — only leave it empty if nothing has needed fixing.
 updates:
+  - { date: 2026-12-05, kind: update, text: "Added Nvidia's December 4 late-filing notice (an independent board investigation, material weaknesses, a re-evaluation of shipments of controlled products in Taiwan); how Nvidia's own filings describe the revenue-reporting change Huang explained under oath; our calculation from UN Comtrade of Thailand's server exports to China and Hong Kong in April–May 2025; the shared addresses in the Entity List entries; the US-headquarters carve-out in the remote-access rule; and the December 10 deadline for senators' written questions." }
+  - { date: 2026-12-05, kind: correction, text: "Huang said Nvidia got \"the impression they did not want us to look at *some of* the boxes\", and in that answer called it a \"no ship list\". We had quoted \"look at the boxes\" and called it a no-sell list only." }
+  - { date: 2026-12-05, kind: correction, text: "Lutnick's December 17 appearance is public: Chair Scott said he \"has agreed publicly to testify in open session\", and the subpoena the committee authorized is for \"an open and public hearing\". We had written that whether the session is public was disputed." }
+  - { date: 2026-12-05, kind: correction, text: "The Entity List entry for Apex Enterprise Solutions (Singapore) does not mention Alibaba; that link comes from press reports. We had called it \"Alibaba's Singapore unit\" without attribution." }
   - { date: 2026-12-04, kind: correction, text: "Sen. Kennedy described Alice Huang as a businesswoman \"20 years your junior\". We had written \"the 20-year-old Chinese businesswoman\"; she is reported to be in her early forties." }
   - { date: 2026-12-04, kind: correction, text: "Huang said he did not *believe* Alice Huang was a spy (Boston Globe). We had written that he \"did not know\" she was one, which presumed she is." }
   - { date: 2026-12-04, kind: correction, text: "\"Nvidia is not an investigation target\" came from people familiar with the matter quoted by Bloomberg, not from the Attorney General, who called Nvidia \"a good corporate citizen\". The DOJ subpoenas are also reported by Bloomberg from unnamed sources; DOJ has not confirmed them." }
@@ -62,6 +66,7 @@ cartoon:
     The 136,000 is Bloomberg's count of Nvidia GPUs imported by one partner, Megaspeed.
 numbers:
   - { big: "136,000", accent: "+", label: "Nvidia GPUs", text: "imported by Megaspeed from 2023 to November 2025 — at least $4.6B of hardware (Bloomberg). Bloomberg said it found no evidence those chips were diverted." }
+  - { big: "$1.6", accent: "B", label: "Thailand → China & Hong Kong", text: "of server-class exports (HS 847150) in April and May 2025 — 92% of everything Thailand exported in that category in those two months. May alone was about 21× Thailand's 2024 monthly average. Our calculation from Thailand's own figures in UN Comtrade; the code covers all servers, not only GPU servers." }
   - { big: "$4.8", accent: "B", label: "Of computing equipment", text: "bought by Megaspeed's Malaysian affiliates, June 2024 – February 2026, including Nvidia systems (NYT, trade records). Megaspeed denies wrongdoing." }
   - { big: "~1.8", accent: "×", label: "The China premium.", text: "An 8-GPU B300 server cost about $1M in China in April 2026, versus about $550K in the US (Reuters). Somebody was paying for scarcity." }
   - { big: "240,000", label: "Chips in the wider network", text: "— H100, H200 and some A100s — per The Information (Nov 10). Reuters could not independently verify it." }
@@ -102,9 +107,15 @@ watch:
   - date: 2026-12-09
     title: "House Intelligence — classified session requested"
     text: "Chair Rep. Rick Crawford asked Huang to appear for a classified hearing. Huang has not said publicly whether he will. No cameras, no Elvis questions — which is exactly why any public readout matters."
+  - when: "By about December 9"
+    title: "Nvidia's delayed 10-Q"
+    text: "Nvidia says it will file its quarterly report within the extension period. Watch what it says about the Taiwan shipments it is re-evaluating, and about the board's investigation."
+  - date: 2026-12-10
+    title: "Senators' written questions due"
+    text: "Questions for the record are due at noon; Huang answers in writing within 30 days. The answers are where vague hearing replies get pinned down."
   - date: 2026-12-17
-    title: "Commerce Secretary Lutnick, scheduled"
-    text: "Lutnick has said he will appear before Senate Banking; reports differ on whether the session is public, and the committee has authorized a subpoena if he doesn't. His department wrote the rules and enforces them."
+    title: "Commerce Secretary Lutnick, in public"
+    text: "Chair Scott says Lutnick \"has agreed publicly to testify in open session\"; the committee also authorized a subpoena for \"an open and public hearing\" if he doesn't. His department wrote the rules and enforces them."
   - date: 2027-02-17
     title: "The remote-compute deadline for existing deals"
     text: "Existing data centres supplying covered companies above the rule's compute line must be licensed by this date. Watch whether they apply — and whether BIS enforces when they don’t."
@@ -143,6 +154,11 @@ sources:
   - { who: "The Information", what: "Nov 10, 2026 — the ~240,000-chip network.", url: "https://www.theinformation.com/articles/jensen-huangs-yearslong-ties-alice-huang-enabled-nvidia-chip-sales-china" }
   - { who: "Reuters (via HuffPost)", what: "Nov 2026 — summary of The Information's report; Reuters could not independently verify it.", url: "https://www.huffpost.com/entry/nvidia-ceo-affair-china-chip-shipments_n_6af30b81e4b0a8468d8a9853" }
   - { who: "Federal Register / BIS", what: "“Addressing Remote Access to Advanced Semiconductors,” 91 FR 74970 (filed Nov 16; effective Nov 19, 2026; existing arrangements within 90 days).", url: "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 12b-25 (NT 10-Q), Dec 4, 2026: board investigation, material weaknesses, controls conclusions no longer to be relied on, Taiwan shipments under re-evaluation.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Oct 26, 2025: revenue by customer headquarters; \"end customer and shipping location may be different\".", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Jul 27, 2025: revenue by billing location; Singapore used \"to centralize invoicing\"; over 99% of controlled revenue billed to Singapore from US-based customers.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm" }
+  - { who: "DOJ", what: "Mar 19, 2026 — three charged over diverting a US manufacturer's servers to China via a Southeast Asian company; at least ~$510M between late April and mid-May 2025.", url: "https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence" }
+  - { who: "UN Comtrade", what: "Thailand's reported trade in HS 847150, monthly, 2024–2025, partners China, Hong Kong and Taiwan (\"Other Asia, nes\"), all customs procedures. Our sums; query reporterCode=764, cmdCode=847150, flowCode=X,M.", url: "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=764&period=202505&partnerCode=0,156,344,490&cmdCode=847150&flowCode=X,M" }
   - { who: "Federal Register / BIS", what: "Entity List additions — seven entities in Malaysia, Singapore and Thailand, including three Megaspeed companies — 91 FR 76148, effective Nov 23, 2026.", url: "https://www.govinfo.gov/content/pkg/FR-2026-11-25/html/2026-23999.htm" }
   - { who: "DOJ", what: "Oct 1, 2026 — California man arrested over $300M+ of export-controlled servers to China via Malaysia/Singapore.", url: "https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china" }
   - { who: "DOJ", what: "Dec 8, 2025 — network that exported and attempted to export at least $160M of H100/H200 GPUs shut down.", url: "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network" }
@@ -164,6 +180,7 @@ Advanced Nvidia GPUs — including Blackwell hardware never authorized for sale 
 - **The China premium is real.** An 8-GPU B300 server cost about $1 million in China in April 2026, versus about $550,000 in the US (Reuters).
 - **Three routes.** Transshipment through third countries with false end-user paperwork; remote leasing (chips stay offshore, the compute goes to China); and stockpiling ahead of controls.
 - **Nvidia's compliance gap is now on the record.** According to the House Foreign Affairs Committee's Republican summary, Huang could not recall on December 1 how many chips Nvidia sold Megaspeed, what due diligence was done, or why sales were halted. In May 2025 he had said there was "no evidence of any AI chip diversion".
+- **Nvidia now says its own controls failed.** In a December 4 SEC notice delaying its quarterly report, Nvidia disclosed an independent board investigation of Huang's relationship with a former Megaspeed executive, including "whether there have been violations of export control rules"; material weaknesses in its internal controls, starting with "tone at the top"; and that it is "re-evaluating certain shipments of controlled products in Taiwan". See [Since the hearing](#since-the-hearing-nvidias-own-filings).
 
 ## Background
 
@@ -173,7 +190,7 @@ Alice Huang left Megaspeed in August 2025, according to the company. The New Yor
 
 The Blackwell paper trail matters because it is checkable: a serial number in a Shanghai loan filing, traced to a rack its maker says it shipped, with licences, to a Malaysian customer. The lenders were Shanghai Innovation Bank and a leasing firm owned by a Shanghai government agency. Whatever route the hardware took, it wasn't hidden from the financial system; it was accepted as collateral by it.
 
-Huang told senators that Nvidia made frequent site visits to Megaspeed and put it on a "no-sell" list after "we got the impression they did not want us to look at the boxes." BIS added seven entities in Malaysia, Singapore and Thailand to the Entity List, effective November 23 — three Megaspeed companies, its Malaysian affiliate Speedmatrix, and others including Alibaba's Singapore unit Apex. Two separate US cases frame the wider trade: an indictment announced in October 2026 alleges a California man smuggled more than $300 million in servers to China via Malaysia and Singapore; a December 2025 DOJ case alleges a network exported and tried to export at least $160 million of H100 and H200 GPUs.
+Huang told senators that Nvidia made frequent site visits to Megaspeed and that "we got the impression they did not want us to look at some of the boxes", after which Nvidia's general counsel "put them on no ship list". Senator Mike Rounds put the date at June 2025, and Huang agreed. BIS added seven entities in Malaysia, Singapore and Thailand to the Entity List, effective November 23 — three Megaspeed companies, its Malaysian affiliate Speedmatrix, and others including Apex Enterprise Solutions (Singapore), which press reports describe as an Alibaba unit. Two of the Malaysian entries, Speedmatrix and PT Megaspeed International, list the same three addresses, starting with unit B0342 of Block B, Eko Galleria, in Johor; a third, MSFusion, lists unit B0341 next door. Two separate US cases frame the wider trade: an indictment announced in October 2026 alleges a California man smuggled more than $300 million in servers to China via Malaysia and Singapore; a December 2025 DOJ case alleges a network exported and tried to export at least $160 million of H100 and H200 GPUs.
 
 Nor was Megaspeed the only door. Oracle reportedly cancelled a ~$7B deal that would have given Tencent access to up to 100,000 chips through Southeast Asian data centres (Financial Times), and Moonshot AI discussed leasing Blackwell capacity from European data centres (CNBC). Shanghai Century Litong, an Nvidia preferred cloud partner, had Alice Huang's sister as an early shareholder; she reportedly stepped away in 2024. Some chips it and Megaspeed obtained later ran in data centres used by Alibaba and Tencent, according to The Information, and Nvidia's listing for Century Litong was gone by December 1, the New York Times reported. The pattern is not one bad customer. It is an industry-shaped hole.
 
@@ -190,6 +207,30 @@ Chairman Scott's framing: whether Nvidia would be part of "the cleanup crew or t
 This followed a closed-door session of more than 11 hours on December 1 with the House Foreign Affairs Committee and the House Select Committee on China. The Republican summary said Huang "had seen reports that chip smuggling had occurred" and did not deny it. Representative Gregory Meeks, the top Democrat, said Huang "admitted under oath that he now agrees that some NVIDIA chips had been diverted to China." Huang's prepared remarks said Nvidia followed the law and that "Megaspeed did not divert chips to China, to the best of my knowledge."
 
 Bloomberg, citing unnamed sources, reports that the Justice Department has subpoenaed Nvidia; DOJ has not confirmed it. People familiar with the matter told Bloomberg that Nvidia is not a target. Attorney General Todd Blanche has called Nvidia "a good corporate citizen".
+
+## Since the hearing: Nvidia's own filings
+
+**The day after the hearing, Nvidia told the SEC its quarterly report would be late.** Its notice, filed December 4 and signed by CFO Colette Kress, says:
+
+- On November 8 the board began an independent investigation of Huang's "relationship with a former executive of Megaspeed International Pte. Ltd. and whether such relationship resulted in any violation of U.S. law or its policies". It also covers Huang's relationships with Nvidia employees; a relationship between Ajay K. Puri, Nvidia's former head of worldwide field operations, and "a former sales leader at Super Micro Computer, Inc."; and "whether there have been violations of export control rules".
+- Nvidia found **material weaknesses** in its internal control over financial reporting: senior management "failed to set an appropriate tone at the top" and "failed to report their relationships as required", and outcomes of earlier Speak Up Hotline reports "involving the former executive officer were not escalated".
+- On December 3, the day Huang testified, Nvidia concluded that its management's and PwC's conclusions on those controls in its last annual report, and its disclosure-control conclusions for the two quarters since, "should no longer be relied upon". It says the weaknesses did not cause a misstatement of past financial statements.
+- "NVIDIA is re-evaluating certain shipments of controlled products in Taiwan for compliance with U.S. rules and regulations", and "re-evaluating and reviewing its disclosures following recent hearings before U.S. Congressional committees."
+
+The notice does not say which shipments, how many, or what they were worth.
+
+**Huang's explanation of the Singapore numbers, against the filing.** Asked for an accounting of chips sold or shipped to Southeast Asia, Huang said under oath that Nvidia "changed the reporting of Singapore billing and procurement entity because it was more helpful to the shareholders to understand where our chips were being shipped to". Nvidia's 10-Q for the quarter ending October 26, 2025, where the change appears, says something narrower: revenue is now assigned by "the location of the customers' headquarters", and "the end customer and shipping location may be different from our customers' headquarters location." Before the change, Nvidia had written that "customers use Singapore to centralize invoicing while our products are almost always shipped elsewhere." Neither method reports where the chips go. Senator Scott dated the change to June 2025; the filings show the billing-location basis still in use in the 10-Q for the quarter ending July 27, 2025.
+
+## Our numbers: the Thailand spike
+
+The Justice Department alleges that "between late April 2025 and mid-May 2025 alone, at least approximately $510 million worth" of a US manufacturer's servers were diverted to China through "a company based in Southeast Asia". It does not name the country. Thailand's own trade figures, as reported to UN Comtrade, show what happened to its exports of HS 847150 (processing units, the customs code servers fall under) in those weeks:
+
+- **Exports to China and Hong Kong:** about $54 million a month on average in 2024; **$464.5 million in April 2025; $1,139.5 million in May 2025.**
+- April and May together, $1.6 billion, were **92%** of everything Thailand exported under that code in those two months.
+- Over the same two months Thailand imported **$1.5 billion** of the same code from Taiwan, where the DOJ says the servers were sent first.
+- By June, exports to China and Hong Kong were back to $118 million.
+
+What this does and does not show: the code covers every kind of server, not only GPU servers; Nvidia's H20 could still be sold to China until a licence requirement in April 2025, so some of the surge may have been lawful buying ahead of it; and the timing matching the DOJ's window does not identify the company. It is a size and a shape that anyone can check, not a finding of guilt. We have not yet checked these figures against Thai Customs' own database.
 
 ## What the evidence shows — and what it doesn't
 
@@ -216,10 +257,12 @@ And note the coda: since January 2026, the H200 has been licensable to China cas
 2. **Location verification is partial.** On November 30 Nvidia announced it would require non-US neocloud providers to use its "Fleet Intelligence" location verification. No start date has been reported, its strongest checks are reported to work only on Blackwell-generation hardware and newer, and US providers are not covered.
 3. **Due diligence is the weak link.** Nvidia says it visited Megaspeed often and put it on a no-sell list when it was refused a look at the hardware. The question is why a partner importing around 136,000 GPUs in under three years got that far before anyone looked.
 4. **The affidavit problem.** End-user certificates are paper. Paper can be filed and ignored at the same time.
+5. **The US-headquarters carve-out.** The rule's new licence requirement for chips going to Indonesia, Malaysia, Singapore, Thailand and Brazil "will not apply to semiconductors destined to companies headquartered in, or whose ultimate parent company is headquartered in, the United States, provided certain reporting requirements are met." Nvidia has said that over 99% of its controlled data-centre revenue billed to Singapore came from orders by US-based customers.
 
 ## What to watch
 
-- **Commerce Secretary Lutnick, December 17.** He has said he will appear before Senate Banking; whether the session is public is disputed, and a subpoena is authorized if he doesn't. Expect questions on why Megaspeed was not caught sooner.
+- **Nvidia's delayed 10-Q, due within days.** What it says about the Taiwan shipments under review, and whether the board's investigation reaches any conclusion before it is filed.
+- **Commerce Secretary Lutnick, December 17.** He has agreed to testify in open session, and a subpoena for a public hearing is authorized if he doesn't. Expect questions on why Megaspeed was not caught sooner.
 - **February 17, 2027.** The licensing deadline for existing remote-compute arrangements. Watch whether data centres actually apply, and whether BIS enforces.
 - **The reported DOJ subpoenas.** What Nvidia produces will shape whether this stays a compliance story or becomes an enforcement one.
 - **Fleet Intelligence.** When the requirement starts, and whether it extends to US providers and older hardware.

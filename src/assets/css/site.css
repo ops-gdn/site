@@ -544,6 +544,12 @@ html[data-folder="closed"] .folder:not(.is-open){cursor:pointer}
 .sheet:nth-child(3n+1){--tilt:-.3deg; --shift:-3px}
 .sheet:nth-child(3n+2){--tilt:.22deg; --shift:4px}
 .sheet:nth-child(3n){--tilt:-.12deg; --shift:1px}
+/* No tilt on phones. A rotated sheet's corners drift sideways by its height times the
+   angle, so a long sheet ran past the screen edge: Brief 001's Sources grew to 28 entries
+   and its heading sat at -3.3px on a Pixel 7 (worse before it is revealed, when the entry
+   animation holds it at five times the tilt). On a narrow screen the tilt barely shows.
+   The selector has to outrank .sheet:nth-child(...) above, or the override is ignored. */
+@media (max-width:620px){ .sheets > .sheet:nth-child(n){--tilt:0deg} }
 .sheet::after{content:"SHEET " counter(sheet) " / " var(--total-sheets, ""); position:absolute; top:12px; right:16px;
   font-family:"IBM Plex Mono",monospace; font-size:.64rem; letter-spacing:.12em; color:rgba(31,28,22,.5)}
 .sheet a{color:#14532d}

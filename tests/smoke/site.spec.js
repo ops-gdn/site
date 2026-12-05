@@ -69,7 +69,7 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   await expect(page.locator(".folder-tab")).toContainText("BRIEF 001");
   await expect(page.locator(".sheet-overview .memo-title")).toHaveText(/Briefing memorandum/i);
   await expect(page.locator(".paper-stamp")).toBeVisible();
-  await expect(page.locator(".memo-sources li")).toHaveCount(23);
+  await expect(page.locator(".memo-sources li")).toHaveCount(28);
   // Corrections are shown, not buried: the log lists each fix and the correction tag is visible.
   await expect(page.locator(".memo-updates .u-correction").first()).toBeVisible();
   await expect(page.locator(".memo-updates")).not.toContainText("No corrections since filing");
@@ -152,7 +152,7 @@ test("what-to-watch marks passed dates as done", async ({ page }) => {
   await page.goto(BRIEF);
   const items = page.locator(".tl-item");
   await expect(items.filter({ hasText: "The 11-hour closed door" }).locator(".count")).toHaveText("— done");
-  await expect(items.filter({ hasText: "Lutnick, scheduled" }).locator(".count")).toHaveText("— in 7 days");
+  await expect(items.filter({ hasText: "Lutnick, in public" }).locator(".count")).toHaveText("— in 7 days");
 });
 
 // Dave: "I don't want vertical scrolling on the home page." Checked at this project's
