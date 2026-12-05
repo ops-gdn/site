@@ -230,7 +230,7 @@ The notice does not say which shipments, how many, or what they were worth.
 
 **What the two methods show side by side.** When Nvidia switched, it restated earlier periods on the new basis, so the same quarters now exist in both versions. Comparing them, revenue from customers headquartered in China, including Hong Kong, is consistently larger than revenue billed to China:
 
-| Period ($ millions) | Billed to China | China-headquartered customers | Billed elsewhere |
+| Period ($ millions) | Billed to China | China-head­quartered customers | Billed else­where |
 |---|---|---|---|
 | Feb 2023 – Jan 2024 (FY2024) | 10,306 | 12,330 | 2,024 |
 | Feb 2024 – Jan 2025 (FY2025) | 17,108 | 25,048 | 7,940 |

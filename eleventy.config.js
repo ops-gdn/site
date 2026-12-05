@@ -39,6 +39,20 @@ export default function (eleventyConfig) {
       render: (tokens, idx) => (tokens[idx].nesting === 1 ? `<div class="md-${name}">\n` : "</div>\n"),
     });
   }
+  // Each table cell carries its column's heading as data-label, so a ::: text-table can
+  // stack into labelled rows on a phone. Four columns of words did not fit 360px and the
+  // table scrolled sideways (Brief 003, "What governments have done").
+  md.core.ruler.push("cell_labels", (state) => {
+    let heads = [], col = 0, inHead = false;
+    for (let i = 0; i < state.tokens.length; i++) {
+      const t = state.tokens[i];
+      if (t.type === "thead_open") { inHead = true; heads = []; }
+      else if (t.type === "thead_close") inHead = false;
+      else if (t.type === "tr_open") col = 0;
+      else if (t.type === "th_open" && inHead) heads.push(state.tokens[i + 1].content);
+      else if (t.type === "td_open") { if (heads[col]) t.attrSet("data-label", heads[col]); col++; }
+    }
+  });
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addFilter("md", (s) => md.renderInline(String(s ?? "")));
   eleventyConfig.addFilter("mdBlock", (s) => md.render(String(s ?? "")));

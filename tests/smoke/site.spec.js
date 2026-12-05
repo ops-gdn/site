@@ -318,8 +318,12 @@ test("a newer brief keeps the older one closed in the drawer, with its own subti
 // phones, cutting off every line of text; then, contained, its answer column sat behind a
 // sideways scroll. Every column must fit inside the sheet, and the sheet inside the screen.
 // Brief 003 adds tables of words (governments, licences), which must wrap rather than widen.
-test("tables in a brief fit their sheet, all columns visible", async ({ page }) => {
-  for (const url of [BRIEF, LATEST]) {
+// The project viewports (1400 and a 412px Pixel 7) missed Brief 003's governments table,
+// which scrolled sideways at 360px; narrow phones are checked explicitly.
+test("tables in a brief fit their sheet, all columns visible", async ({ page }, info) => {
+  const widths = info.project.name === "phone" ? [null, 360, 320] : [null];
+  for (const w of widths) for (const url of [BRIEF, LATEST]) {
+    if (w) await page.setViewportSize({ width: w, height: 740 });
     await page.goto(url);
     const tables = page.locator(".memo-body table");
     const n = await tables.count();
