@@ -69,7 +69,7 @@ test("brief page renders the memo in the folder with its receipts", async ({ pag
   await expect(page.locator(".folder-tab")).toContainText("BRIEF 001");
   await expect(page.locator(".sheet-overview .memo-title")).toHaveText(/Briefing memorandum/i);
   await expect(page.locator(".paper-stamp")).toBeVisible();
-  await expect(page.locator(".memo-sources li")).toHaveCount(28);
+  await expect(page.locator(".memo-sources li")).toHaveCount(33);
   // Corrections are shown, not buried: the log lists each fix and the correction tag is visible.
   await expect(page.locator(".memo-updates .u-correction").first()).toBeVisible();
   await expect(page.locator(".memo-updates")).not.toContainText("No corrections since filing");
@@ -310,4 +310,19 @@ test("a newer brief keeps the older one closed in the drawer, with its own subti
   await expect(page.locator("#watch .no")).toHaveText("PLOT 02");
   await expect(page.locator("#watch .sec-head p")).not.toContainText("enforcement");
   await expectClean(page, seen);
+});
+
+// The first table in a brief (Brief 001's revenue comparison) widened its whole sheet on
+// phones, cutting off every line of text; then, contained, its answer column sat behind a
+// sideways scroll. Every column must fit inside the sheet, and the sheet inside the screen.
+test("tables in a brief fit their sheet, all columns visible", async ({ page }) => {
+  await page.goto(BRIEF);
+  const t = page.locator(".memo-body table").first();
+  await t.scrollIntoViewIfNeeded();
+  const m = await t.evaluate((el) => {
+    const sheet = el.closest(".sheet").getBoundingClientRect();
+    return { over: el.scrollWidth - el.clientWidth, sheetRight: sheet.right, vw: innerWidth };
+  });
+  expect(m.over, "table scrolls sideways (px)").toBeLessThanOrEqual(0);
+  expect(m.sheetRight, "sheet right edge").toBeLessThanOrEqual(m.vw);
 });

@@ -786,3 +786,24 @@ header.mast.is-stuck .mini-mark{display:inline-flex}
   font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:.82rem; cursor:pointer; box-shadow:var(--shadow)}
 .to-top:hover{border-color:var(--green); color:var(--green)}
 @media print{ .to-top{display:none !important} }
+
+/* ---------- tables in the memo ----------
+   Brief 001's revenue comparison was the first table in a brief; unstyled, it ran its
+   columns together. Numbers align right so the columns can be added by eye. On a phone
+   the table scrolls inside itself rather than widening the page. */
+/* Grid items default to min-width:auto, so without this the table's minimum width
+   widened the whole sheet on phones and every line of text on it ran off the edge. */
+.sheets > .sheet{min-width:0}
+.memo-body table{display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:14px 0 18px; font-size:.95rem}
+.memo-body th, .memo-body td{padding:7px 12px; border-bottom:1px solid rgba(60,45,20,.25); text-align:right; white-space:nowrap}
+.memo-body th:first-child, .memo-body td:first-child{text-align:left; white-space:normal; min-width:9em}
+.memo-body thead th{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid rgba(60,45,20,.6); white-space:normal; vertical-align:bottom}
+.memo-body td{font-variant-numeric:tabular-nums}
+/* On a phone the last column (the answer) sat off-screen behind a sideways scroll at
+   427px in a 335px sheet. Tighter cells fit four columns of figures. */
+@media (max-width:620px){
+  .memo-body table{font-size:.8rem}
+  .memo-body th, .memo-body td{padding:6px 5px}
+  .memo-body th:first-child, .memo-body td:first-child{min-width:0; padding-left:0}
+  .memo-body thead th{font-size:.6rem; letter-spacing:.02em}
+}

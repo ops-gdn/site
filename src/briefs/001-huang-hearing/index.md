@@ -13,6 +13,7 @@ last_checked: 2026-12-05
 # Newest first. Each entry: { date, kind: correction|update, text }. An empty list renders as
 # "No corrections", which is a claim — only leave it empty if nothing has needed fixing.
 updates:
+  - { date: 2026-12-05, kind: update, text: "Added our comparison of Nvidia's two ways of reporting revenue by region: from February 2023 to July 2025, at least $15.3 billion of revenue from customers headquartered in China (including Hong Kong) was billed somewhere else." }
   - { date: 2026-12-05, kind: update, text: "Added Nvidia's December 4 late-filing notice (an independent board investigation, material weaknesses, a re-evaluation of shipments of controlled products in Taiwan); how Nvidia's own filings describe the revenue-reporting change Huang explained under oath; our calculation from UN Comtrade of Thailand's server exports to China and Hong Kong in April–May 2025; the shared addresses in the Entity List entries; the US-headquarters carve-out in the remote-access rule; and the December 10 deadline for senators' written questions." }
   - { date: 2026-12-05, kind: correction, text: "Huang said Nvidia got \"the impression they did not want us to look at *some of* the boxes\", and in that answer called it a \"no ship list\". We had quoted \"look at the boxes\" and called it a no-sell list only." }
   - { date: 2026-12-05, kind: correction, text: "Lutnick's December 17 appearance is public: Chair Scott said he \"has agreed publicly to testify in open session\", and the subpoena the committee authorized is for \"an open and public hearing\". We had written that whether the session is public was disputed." }
@@ -66,6 +67,7 @@ cartoon:
     The 136,000 is Bloomberg's count of Nvidia GPUs imported by one partner, Megaspeed.
 numbers:
   - { big: "136,000", accent: "+", label: "Nvidia GPUs", text: "imported by Megaspeed from 2023 to November 2025 — at least $4.6B of hardware (Bloomberg). Bloomberg said it found no evidence those chips were diverted." }
+  - { big: "$15.3", accent: "B", label: "Billed outside China", text: "— revenue from China-headquartered customers that Nvidia booked to other billing locations, February 2023 to July 2025. Our sum from Nvidia's original and restated regional tables; a lower bound." }
   - { big: "$1.6", accent: "B", label: "Thailand → China & Hong Kong", text: "of server-class exports (HS 847150) in April and May 2025 — 92% of everything Thailand exported in that category in those two months. May alone was about 21× Thailand's 2024 monthly average. Our calculation from Thailand's own figures in UN Comtrade; the code covers all servers, not only GPU servers." }
   - { big: "$4.8", accent: "B", label: "Of computing equipment", text: "bought by Megaspeed's Malaysian affiliates, June 2024 – February 2026, including Nvidia systems (NYT, trade records). Megaspeed denies wrongdoing." }
   - { big: "~1.8", accent: "×", label: "The China premium.", text: "An 8-GPU B300 server cost about $1M in China in April 2026, versus about $550K in the US (Reuters). Somebody was paying for scarcity." }
@@ -156,6 +158,11 @@ sources:
   - { who: "Federal Register / BIS", what: "“Addressing Remote Access to Advanced Semiconductors,” 91 FR 74970 (filed Nov 16; effective Nov 19, 2026; existing arrangements within 90 days).", url: "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm" }
   - { who: "Nvidia (SEC)", what: "Form 12b-25 (NT 10-Q), Dec 4, 2026: board investigation, material weaknesses, controls conclusions no longer to be relied on, Taiwan shipments under re-evaluation.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm" }
   - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Oct 26, 2025: revenue by customer headquarters; \"end customer and shipping location may be different\".", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/nvda-20251026.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-K for FY2025, revenue by region on the billing-location basis (FY2024–FY2025).", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000023/R85.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-K for FY2026, revenue by region on the customer-headquarters basis, with FY2024–FY2025 restated.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/R84.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Apr 27, 2025: revenue by region, billing-location basis.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/R68.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Apr 26, 2026: Feb–Apr 2025 restated on the headquarters basis.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/R64.htm" }
+  - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Jul 26, 2026: May–Jul 2025 restated on the headquarters basis.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/R65.htm" }
   - { who: "Nvidia (SEC)", what: "Form 10-Q, quarter ended Jul 27, 2025: revenue by billing location; Singapore used \"to centralize invoicing\"; over 99% of controlled revenue billed to Singapore from US-based customers.", url: "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/nvda-20250727.htm" }
   - { who: "DOJ", what: "Mar 19, 2026 — three charged over diverting a US manufacturer's servers to China via a Southeast Asian company; at least ~$510M between late April and mid-May 2025.", url: "https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence" }
   - { who: "UN Comtrade", what: "Thailand's reported trade in HS 847150, monthly, 2024–2025, partners China, Hong Kong and Taiwan (\"Other Asia, nes\"), all customs procedures. Our sums; query reporterCode=764, cmdCode=847150, flowCode=X,M.", url: "https://comtradeapi.un.org/public/v1/preview/C/M/HS?reporterCode=764&period=202505&partnerCode=0,156,344,490&cmdCode=847150&flowCode=X,M" }
@@ -220,6 +227,18 @@ Bloomberg, citing unnamed sources, reports that the Justice Department has subpo
 The notice does not say which shipments, how many, or what they were worth.
 
 **Huang's explanation of the Singapore numbers, against the filing.** Asked for an accounting of chips sold or shipped to Southeast Asia, Huang said under oath that Nvidia "changed the reporting of Singapore billing and procurement entity because it was more helpful to the shareholders to understand where our chips were being shipped to". Nvidia's 10-Q for the quarter ending October 26, 2025, where the change appears, says something narrower: revenue is now assigned by "the location of the customers' headquarters", and "the end customer and shipping location may be different from our customers' headquarters location." Before the change, Nvidia had written that "customers use Singapore to centralize invoicing while our products are almost always shipped elsewhere." Neither method reports where the chips go. Senator Scott dated the change to June 2025; the filings show the billing-location basis still in use in the 10-Q for the quarter ending July 27, 2025.
+
+**What the two methods show side by side.** When Nvidia switched, it restated earlier periods on the new basis, so the same quarters now exist in both versions. Comparing them, revenue from customers headquartered in China, including Hong Kong, is consistently larger than revenue billed to China:
+
+| Period ($ millions) | Billed to China | China-headquartered customers | Billed elsewhere |
+|---|---|---|---|
+| Feb 2023 – Jan 2024 (FY2024) | 10,306 | 12,330 | 2,024 |
+| Feb 2024 – Jan 2025 (FY2025) | 17,108 | 25,048 | 7,940 |
+| Feb – Apr 2025 | 5,522 | 9,659 | 4,137 |
+| May – Jul 2025 | 2,769 | 3,985 | 1,216 |
+| **Total** | | | **15,317** |
+
+So at least $15.3 billion of sales to China-headquartered customers was billed through Singapore, the US, Taiwan or elsewhere over those two and a half years. It is a lower bound, because the tables only show net totals by region. It is not a measure of smuggling: a Chinese company's overseas subsidiary could lawfully buy chips and run them outside China, and Nvidia's H20 could be sold to China until April 2025. What it measures is how much of Nvidia's China business its old geographic reporting did not show as China — the reporting Nvidia itself said reflected "centralized invoicing" while products were "almost always shipped elsewhere".
 
 ## Our numbers: the Thailand spike
 
