@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // Most tests read Brief 001 because it has every part (cartoon, videos). The front page
 // shows the newest brief, so its tests use LATEST and must move when a brief is added.
 const BRIEF = "/briefs/001-huang-hearing/";
-const LATEST = "/briefs/002-curves-not-rsa/";
+const LATEST = "/briefs/003-open-models/";
 
 // Collects what the page actually did: console errors, failed requests, and every host it
 // talked to. A page can render and still fail all three.
@@ -36,7 +36,7 @@ async function expectClean(page, seen) {
 test("front page is the latest brief's closed folder and links into it", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("The rumor said RSA.");
+  await expect(page.locator("h1")).toContainText("Free to download.");
   // No cartoon on this brief: on a wide, tall screen its bottom line fills the right half,
   // which otherwise sat empty (Brief 002 was the first without art).
   const vp = page.viewportSize();
@@ -175,7 +175,7 @@ test("the front page fits one screen, no vertical scroll", async ({ page }, info
 test("the drawer and the about page hold what left the front page", async ({ page }) => {
   await page.goto("/briefs/");
   // Every brief, newest first.
-  await expect(page.locator(".drawer-item")).toHaveCount(2);
+  await expect(page.locator(".drawer-item")).toHaveCount(3);
   await expect(page.locator(".drawer-item a").first()).toHaveAttribute("href", new RegExp(LATEST));
   await page.goto("/about/");
   await expect(page.locator("h1")).toHaveText("What grows here");
@@ -301,9 +301,11 @@ test("on a brief the header shrinks to a pinned bar, and Top brings the reader b
 // The first brief with an older one under it (002) rendered that older folder half-built:
 // the cover partial's async image shortcode sat inside a plain {% if %}, so Nunjucks dropped
 // the cover and the closing tags after it. The section subtitles were also Brief 001's.
+// Brief 002 is visited on purpose: the brief under it (001) has a cartoon, which is what
+// exercises the async image shortcode inside the conditional.
 test("a newer brief keeps the older one closed in the drawer, with its own subtitles", async ({ page }) => {
   const seen = watch(page);
-  await page.goto(LATEST);
+  await page.goto("/briefs/002-curves-not-rsa/");
   const older = page.locator(".garden-next .case-small");
   await expect(older.locator(".case-btn")).toHaveAttribute("href", BRIEF + "#folder");
   await expect(older.locator(".case-print img")).toHaveCount(1);
@@ -315,14 +317,22 @@ test("a newer brief keeps the older one closed in the drawer, with its own subti
 // The first table in a brief (Brief 001's revenue comparison) widened its whole sheet on
 // phones, cutting off every line of text; then, contained, its answer column sat behind a
 // sideways scroll. Every column must fit inside the sheet, and the sheet inside the screen.
+// Brief 003 adds tables of words (governments, licences), which must wrap rather than widen.
 test("tables in a brief fit their sheet, all columns visible", async ({ page }) => {
-  await page.goto(BRIEF);
-  const t = page.locator(".memo-body table").first();
-  await t.scrollIntoViewIfNeeded();
-  const m = await t.evaluate((el) => {
-    const sheet = el.closest(".sheet").getBoundingClientRect();
-    return { over: el.scrollWidth - el.clientWidth, sheetRight: sheet.right, vw: innerWidth };
-  });
-  expect(m.over, "table scrolls sideways (px)").toBeLessThanOrEqual(0);
-  expect(m.sheetRight, "sheet right edge").toBeLessThanOrEqual(m.vw);
+  for (const url of [BRIEF, LATEST]) {
+    await page.goto(url);
+    const tables = page.locator(".memo-body table");
+    const n = await tables.count();
+    expect(n, `tables on ${url}`).toBeGreaterThan(0);
+    for (let i = 0; i < n; i++) {
+      const t = tables.nth(i);
+      await t.scrollIntoViewIfNeeded();
+      const m = await t.evaluate((el) => {
+        const sheet = el.closest(".sheet").getBoundingClientRect();
+        return { over: el.scrollWidth - el.clientWidth, sheetRight: sheet.right, vw: innerWidth };
+      });
+      expect(m.over, `${url} table ${i} scrolls sideways (px)`).toBeLessThanOrEqual(0);
+      expect(m.sheetRight, `${url} table ${i} sheet right edge`).toBeLessThanOrEqual(m.vw);
+    }
+  }
 });

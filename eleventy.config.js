@@ -32,8 +32,9 @@ export default function (eleventyConfig) {
     }),
   });
   // ::: vs wraps ::: established / ::: open (the two-column "shows vs doesn't"
-  // block); ::: pull is a pull quote. Authors stay in Markdown, not hand-written HTML.
-  for (const name of ["established", "open", "pull", "vs"]) {
+  // block); ::: pull is a pull quote; ::: text-table left-aligns a table of words
+  // (figures align right by default). Authors stay in Markdown, not hand-written HTML.
+  for (const name of ["established", "open", "pull", "vs", "text-table"]) {
     md.use(markdownItContainer, name, {
       render: (tokens, idx) => (tokens[idx].nesting === 1 ? `<div class="md-${name}">\n` : "</div>\n"),
     });

@@ -795,7 +795,10 @@ header.mast.is-stuck .mini-mark{display:inline-flex}
    widened the whole sheet on phones and every line of text on it ran off the edge. */
 .sheets > .sheet{min-width:0}
 .memo-body table{display:block; max-width:100%; overflow-x:auto; border-collapse:collapse; margin:14px 0 18px; font-size:.95rem}
-.memo-body th, .memo-body td{padding:7px 12px; border-bottom:1px solid rgba(60,45,20,.25); text-align:right; white-space:nowrap}
+/* Cells wrap: figures have no spaces so they never break, and a table of text (Brief 003's
+   licences) needs to wrap to fit a phone. */
+.memo-body th, .memo-body td{padding:7px 12px; border-bottom:1px solid rgba(60,45,20,.25); text-align:right; vertical-align:top}
+.md-text-table td, .md-text-table th{text-align:left}
 .memo-body th:first-child, .memo-body td:first-child{text-align:left; white-space:normal; min-width:9em}
 .memo-body thead th{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid rgba(60,45,20,.6); white-space:normal; vertical-align:bottom}
 .memo-body td{font-variant-numeric:tabular-nums}
