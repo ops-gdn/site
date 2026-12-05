@@ -1,0 +1,29 @@
+###############################################################################
+# SITE  (every profile)
+#
+# deps     npm ci, again whenever the lockfile changes
+# site     live preview on http://localhost:8080, rebuilds and reloads on save
+###############################################################################
+
+load("./lib.tilt", "ROOT", "at")
+
+local_resource(
+    "deps",
+    cmd="npm ci --no-audit --no-fund",
+    dir=ROOT,
+    deps=at("package.json", "package-lock.json"),
+    labels=["site"],
+)
+
+# Builds into .tilt/serve, not _site. The checks tier rebuilds _site on every
+# save; two Eleventy processes writing the same folder at once leave a half-old
+# site that either one could be serving or checking.
+local_resource(
+    "site",
+    serve_cmd="npx eleventy --serve --port 8080 --output .tilt/serve",
+    serve_dir=ROOT,
+    resource_deps=["deps"],
+    readiness_probe=probe(http_get=http_get_action(port=8080, path="/")),
+    links=[link("http://localhost:8080/", "live preview")],
+    labels=["site"],
+)

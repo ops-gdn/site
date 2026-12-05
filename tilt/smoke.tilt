@@ -1,0 +1,38 @@
+###############################################################################
+# SMOKE
+#
+# pages-preview  the built _site as plain static files on :8089, the way
+#                GitHub Pages serves it (no dev-server rewrites or reload script)
+# smoke          Playwright, desktop and phone, against pages-preview: a button
+#                in the minimal profile (about a minute and a half). In the full
+#                profile `check` runs the same tests after every build instead.
+#
+# Screenshots of every test land in test-results/. Look at them; a green run
+# does not prove the folder is drawn right.
+###############################################################################
+
+load("./lib.tilt", "ROOT")
+
+def smoke(button):
+    # Port 8089 is the one playwright.config.js uses, and its webServer reuses a
+    # server already listening there, so the tests hit exactly this one.
+    local_resource(
+        "pages-preview",
+        serve_cmd="npx http-server _site -p 8089 -s -c-1",
+        serve_dir=ROOT,
+        resource_deps=["check"],
+        readiness_probe=probe(http_get=http_get_action(port=8089, path="/")),
+        links=[link("http://localhost:8089/", "as Pages serves it")],
+        labels=["smoke"],
+    )
+
+    if button:
+        local_resource(
+            "smoke",
+            cmd="npx playwright test",
+            dir=ROOT,
+            resource_deps=["pages-preview"],
+            trigger_mode=TRIGGER_MODE_MANUAL,
+            auto_init=False,
+            labels=["smoke"],
+        )

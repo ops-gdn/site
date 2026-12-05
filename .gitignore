@@ -3,3 +3,4 @@ _site/
 .cache/
 test-results/
 playwright-report/
+.tilt/

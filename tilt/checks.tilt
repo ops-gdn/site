@@ -1,0 +1,46 @@
+###############################################################################
+# CHECKS
+#
+# check    build _site, then scripts/check-site.mjs and html-validate, on save;
+#          in the full profile, the Playwright smoke tests too
+# unit     the node:test units, on save
+#
+# These are the commands CI runs (npm test), split so a save gets an answer in
+# seconds. Nothing here skips: each red is a real failure.
+###############################################################################
+
+load("./lib.tilt", "ROOT", "at")
+
+SOURCES = at("src", "lib", "eleventy.config.js", "scripts")
+
+# A clean build each time: Eleventy never deletes from _site, so a brief that
+# exists only on another branch stayed in the output and check-site failed with
+# "feed.xml has 1 entries for 2 briefs". rm via node so it also works in cmd.exe.
+CLEAN = "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\""
+
+def checks(with_smoke):
+    cmd = CLEAN + " && npm run build && npm run check"
+    deps = list(SOURCES)
+    if with_smoke:
+        # Smoke runs in the same command, after the build has passed. As its own
+        # resource it would start on the same save as the rebuild and could test
+        # a half-written _site.
+        cmd += " && npx playwright test"
+        deps += at("tests/smoke", "playwright.config.js")
+    local_resource(
+        "check",
+        cmd=cmd,
+        dir=ROOT,
+        deps=deps,
+        resource_deps=["deps"],
+        labels=["checks"],
+    )
+
+    local_resource(
+        "unit",
+        cmd="npm run test:unit",
+        dir=ROOT,
+        deps=at("lib", "tests/unit"),
+        resource_deps=["deps"],
+        labels=["checks"],
+    )

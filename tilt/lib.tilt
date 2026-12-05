@@ -1,0 +1,14 @@
+###############################################################################
+# Shared by every tier.
+#
+# Tilt runs a resource, and resolves its deps, relative to the file that defines
+# it, so anything declared in tilt/*.tilt would run in tilt/ and watch tilt/src.
+# The first version did exactly that: Eleventy in tilt/ found no templates
+# ("Wrote 0 files") and the preview served 404, and the checks watched folders
+# that do not exist, so they passed once and never re-ran on save.
+###############################################################################
+
+ROOT = config.main_dir
+
+def at(*paths):
+    return [os.path.join(ROOT, p) for p in paths]

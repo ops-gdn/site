@@ -31,6 +31,24 @@ npm start            # http://localhost:8080, rebuilds on save
 npm test             # build + checks + unit + smoke (desktop and phone)
 ```
 
+Or keep the whole loop running with [Tilt](https://tilt.dev), laid out like `templatemechanics/tilt` (a table-of-contents `Tiltfile`, tiers in `tilt/`):
+
+```sh
+tilt up --port 10390                     # UI at http://localhost:10390
+tilt up --port 10390 -- --profile=full   # also run the smoke tests after every build
+tilt ci --port 10390 -- --profile=full   # everything once; non-zero exit on any failure
+```
+
+| Resource | What it is |
+|---|---|
+| `site` | live preview at http://localhost:8080, reloads on save |
+| `check` | clean build of `_site`, then `check-site` and `html-validate`, on every save |
+| `unit` | the unit tests, on every save |
+| `pages-preview` | the built `_site` as plain files at http://localhost:8089, the way Pages serves it |
+| `smoke` | Playwright on desktop and phone; a button in the default profile (about 1.5 minutes) |
+
+No Docker or cluster: production is static files, so the closest local copy is static files.
+
 Smoke tests save a screenshot of every test in `test-results/`. Look at them; a green run doesn't prove the folder is drawn right.
 
 All changes go through a pull request. CI must pass before merge, and merging to `main` publishes.

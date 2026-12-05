@@ -42,6 +42,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("md", (s) => md.renderInline(String(s ?? "")));
   eleventyConfig.addFilter("mdBlock", (s) => md.render(String(s ?? "")));
 
+  // Images go under whatever the output folder is for this run. They were hardcoded to
+  // _site, so the Tilt preview (--output .tilt/serve) wrote its images into the folder
+  // the checks build and served pages with no images of their own.
+  const imgOut = () => path.join(eleventyConfig.directories.output, "assets/img/");
+
   // Responsive images. Width list tops out at the source width; eleventy-img never upscales.
   eleventyConfig.addAsyncShortcode("image", async function (src, alt, sizes, cls = "", eager = false) {
     if (!alt) throw new Error(`image ${src}: alt text is required`);
@@ -49,7 +54,7 @@ export default function (eleventyConfig) {
     const meta = await Image(input, {
       widths: [480, 960, 1600, 2640],
       formats: ["avif", "webp"],
-      outputDir: "_site/assets/img/",
+      outputDir: imgOut(),
       urlPath: "/assets/img/",
     });
     // Optional attributes are added only when set: generateHTML writes an undefined
@@ -63,7 +68,7 @@ export default function (eleventyConfig) {
   // Social cards need a JPEG: several link unfurlers still drop WebP/AVIF silently.
   eleventyConfig.addAsyncShortcode("ogImage", async function (src) {
     const input = path.join(path.dirname(this.page.inputPath), src);
-    const meta = await Image(input, { widths: [1200], formats: ["jpeg"], outputDir: "_site/assets/img/", urlPath: "/assets/img/" });
+    const meta = await Image(input, { widths: [1200], formats: ["jpeg"], outputDir: imgOut(), urlPath: "/assets/img/" });
     return SITE_URL + meta.jpeg[0].url;
   });
 
@@ -81,7 +86,7 @@ export default function (eleventyConfig) {
     const meta = await Image("src/assets/img/garden.jpg", {
       widths: [800, 1344],
       formats: ["avif", "webp", "jpeg"],
-      outputDir: "_site/assets/img/",
+      outputDir: imgOut(),
       urlPath: "/assets/img/",
     });
     const attrs = { alt: "", sizes: "100vw", class: "garden-photo", loading: eager ? "eager" : "lazy", decoding: "async" };
