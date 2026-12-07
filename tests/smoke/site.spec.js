@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // Most tests read Brief 001 because it has every part (cartoon, videos). The front page
 // shows the newest brief, so its tests use LATEST and must move when a brief is added.
 const BRIEF = "/briefs/001-huang-hearing/";
-const LATEST = "/briefs/003-open-models/";
+const LATEST = "/briefs/004-two-weeks-of-breaches/";
 
 // Collects what the page actually did: console errors, failed requests, and every host it
 // talked to. A page can render and still fail all three.
@@ -36,7 +36,7 @@ async function expectClean(page, seen) {
 test("front page is the latest brief's closed folder and links into it", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Free to download.");
+  await expect(page.locator("h1")).toContainText("Blamed on AI.");
   // No cartoon on this brief: on a wide, tall screen its bottom line fills the right half,
   // which otherwise sat empty (Brief 002 was the first without art).
   const vp = page.viewportSize();
@@ -175,7 +175,7 @@ test("the front page fits one screen, no vertical scroll", async ({ page }, info
 test("the drawer and the about page hold what left the front page", async ({ page }) => {
   await page.goto("/briefs/");
   // Every brief, newest first.
-  await expect(page.locator(".drawer-item")).toHaveCount(3);
+  await expect(page.locator(".drawer-item")).toHaveCount(4);
   await expect(page.locator(".drawer-item a").first()).toHaveAttribute("href", new RegExp(LATEST));
   await page.goto("/about/");
   await expect(page.locator("h1")).toHaveText("What grows here");
