@@ -12,7 +12,8 @@ disclaimer: "No one has publicly shown that any elliptic curve, or RSA-2048, is 
 last_checked: 2026-12-04
 # Newest first. Each entry: { date, kind: correction|update, text }. An empty list renders as
 # "No corrections", which is a claim — only leave it empty if nothing has needed fixing.
-updates: []
+updates:
+  - { date: 2026-12-08, kind: update, text: "Since this brief: Anthropic and OpenAI confirmed on Dec 5 that their models found weaknesses \"in the underlying mathematics\"; the New York Times reported on Dec 7, citing unnamed sources, that they concern elliptic curves; the Ethereum Foundation declared the pairing curve BN254 insecure. Mozilla's Dec 3 post, which we could not read here, is now readable. See Brief 005, which also measures how many sites still rely on 256-bit curves." }
 headline: "The rumor said RSA."
 headline_em: "The fixes say curves."
 dek: >-

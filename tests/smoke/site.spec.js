@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 // Most tests read Brief 001 because it has every part (cartoon, videos). The front page
 // shows the newest brief, so its tests use LATEST and must move when a brief is added.
 const BRIEF = "/briefs/001-huang-hearing/";
-const LATEST = "/briefs/004-two-weeks-of-breaches/";
+const LATEST = "/briefs/005-curves-counted/";
 
 // Collects what the page actually did: console errors, failed requests, and every host it
 // talked to. A page can render and still fail all three.
@@ -36,7 +36,7 @@ async function expectClean(page, seen) {
 test("front page is the latest brief's closed folder and links into it", async ({ page }) => {
   const seen = watch(page);
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("Blamed on AI.");
+  await expect(page.locator("h1")).toContainText("The reports say curves.");
   // No cartoon on this brief: on a wide, tall screen its bottom line fills the right half,
   // which otherwise sat empty (Brief 002 was the first without art).
   const vp = page.viewportSize();
@@ -172,10 +172,23 @@ test("the front page fits one screen, no vertical scroll", async ({ page }, info
   }
 });
 
+test("a brief's own data is served, whole, where the brief links it", async ({ page, request }) => {
+  // Brief 005 links /data/005-tls-survey.csv as its receipt. src/data needs its own
+  // passthrough; without it the link renders fine and 404s.
+  await page.goto(LATEST);
+  const href = await page.locator('a[href$="005-tls-survey.csv"]').first().getAttribute("href");
+  const res = await request.get(href);
+  expect(res.status()).toBe(200);
+  const lines = (await res.text()).trim().split(/\r?\n/);
+  expect(lines[0]).toBe("list,rank,domain,host,status,tls,key_exchange,post_quantum,pq_only_retry,site_key,p256_ca,ca_keys,root,chain_verified");
+  // 1,000 Tranco domains + 1,322 federal .gov domains, one row each.
+  expect(lines.length - 1).toBe(2322);
+});
+
 test("the drawer and the about page hold what left the front page", async ({ page }) => {
   await page.goto("/briefs/");
   // Every brief, newest first.
-  await expect(page.locator(".drawer-item")).toHaveCount(4);
+  await expect(page.locator(".drawer-item")).toHaveCount(5);
   await expect(page.locator(".drawer-item a").first()).toHaveAttribute("href", new RegExp(LATEST));
   await page.goto("/about/");
   await expect(page.locator("h1")).toHaveText("What grows here");

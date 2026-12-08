@@ -18,6 +18,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  // Raw data behind "Our own numbers" (e.g. Brief 005's per-site TLS survey), linked from
+  // the brief so a reader can check any row. Without this the link builds and 404s.
+  eleventyConfig.addPassthroughCopy({ "src/data": "data" });
 
   // One markdown-it instance for both the memo bodies and the `md` filters, so a
   // finding renders the same in the folder, the front-page card and the feed.
