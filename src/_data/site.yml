@@ -11,13 +11,13 @@ whoami: "anonymous. fact seeker. truth finder. the garden tends itself."
 beds:
   - name: Oversight
     title: "On the Record"
-    text: "Hearings, testimony, and the distance between the two. When an executive testifies, we read the record closely — transcript when there is one — for what was actually conceded, and what was carefully not said — and translate it into plain language anyone can follow."
+    text: "Hearings, testimony, advisories, and the distance between what was said and what was meant. We read the record closely — the transcript when there is one, the advisory itself rather than the coverage — for what was actually conceded and what was carefully left out, and translate it into plain language anyone can follow."
   - name: Supply chains
     title: "Follow the Hardware"
     text: "Chips are physical. They have serial numbers, shipping routes, collateral filings, and price tags. We follow the metal — GPUs, servers, data centres — because paper compliance and physical reality keep turning out to be different countries."
   - name: Policy
     title: "The Toll Booth"
-    text: "Every rule that can be paid to pass, licensed around, or opted out of — written down. Export controls, tariffs in place of bans, voluntary verification schemes: if there’s a price on the gate, this bed writes it down."
+    text: "Every rule that can be paid to pass, licensed around, or opted out of — written down. Export controls, tariffs in place of bans, voluntary verification schemes, “open” licences with a clause for the business that matters: if there’s a price on the gate, this bed writes it down."
   - name: Everything else
     title: "Fresh Cuttings"
     text: "Short posts on the rest of the industry and the rest of the workbench: DevOps, cloud money, AI infrastructure, local compute, and whatever else crosses the desk that week. Snark included; every cutting carries its source."
@@ -39,5 +39,5 @@ greenhouse:
     title: "December 9, if it happens"
     text: "The House Intelligence chair has asked Huang to testify in a classified session on December 9; Huang has not said publicly whether he will. If it goes ahead: what the committee chooses to say afterwards, and what it conspicuously doesn’t."
   - label: "Next up"
-    title: "Lutnick, December 17 (scheduled)"
-    text: "The Commerce Secretary is due before Senate Banking, with a subpoena authorised if he doesn’t show: why Megaspeed stayed off the Entity List for about two years after Commerce opened its probe, and what the February 17 licence deadline actually requires."
+    title: "Lutnick, December 17, in public"
+    text: "The Commerce Secretary has agreed to testify to Senate Banking in open session, and a subpoena is authorised if he doesn’t. The questions: Commerce investigators asked Nvidia for Megaspeed records in May 2025, Sen. Rounds said at the hearing, but Megaspeed reached the Entity List only in November 2026; and what the February 17 licence deadline actually requires."
