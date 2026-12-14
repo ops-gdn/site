@@ -185,6 +185,20 @@ test("a brief's own data is served, whole, where the brief links it", async ({ p
   expect(lines.length - 1).toBe(2322);
 });
 
+test("Brief 005's December 14 re-run asked exactly the sites of December 8", async ({ page, request }) => {
+  // The update compares the two runs site by site. If the re-run's list drifted (a new
+  // Tranco download, a dropped federal row), changes would be read as sites moving when
+  // they were only different sites. Same rows, same order, or the comparison is void.
+  await page.goto("/briefs/005-curves-counted/");
+  const rows = async (name) => {
+    const href = await page.locator(`a[href$="${name}"]`).first().getAttribute("href");
+    const res = await request.get(href);
+    expect(res.status(), name).toBe(200);
+    return (await res.text()).trim().split(/\r?\n/).map((l) => l.split(",").slice(0, 3).join(","));
+  };
+  expect(await rows("005-tls-survey-dec14.csv")).toEqual(await rows("005-tls-survey.csv"));
+});
+
 test("Brief 006's timeline times are the posts' own, not typed", async ({ page, request }) => {
   // Every time in the brief's table comes from the post ID (X snowflake: ms since the
   // 2010-11-04 epoch in the top bits). A hand-edited or shifted time would reorder the
