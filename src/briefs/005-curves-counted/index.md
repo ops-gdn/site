@@ -8,11 +8,12 @@ topic: "Cryptography / post-quantum"
 venue: "Measured Dec 8"
 stamp: "Our own numbers"
 # Shown in the folder footer. The survey measures exposure to a weakness nobody has described; it must not read as proof that these sites can be broken.
-disclaimer: "No one has published the weakness or said which curves it affects. Our survey shows which sites use 256-bit curves, not that any of them can be broken. Counts are one connection per site on December 8 and can change with the next certificate renewal."
-last_checked: 2026-12-08
+disclaimer: "No one has published the weakness or said which curves it affects. Our survey shows which sites use 256-bit curves, not that any of them can be broken. Counts are one connection per site on December 8, and again on December 14, and can change with the next certificate renewal."
+last_checked: 2026-12-14
 # Newest first. Each entry: { date, kind: correction|update, text }. An empty list renders as
 # "No corrections", which is a claim — only leave it empty if nothing has needed fixing.
-updates: []
+updates:
+  - { date: 2026-12-14, kind: update, text: "We ran the survey again on December 14. Google moved google.com, youtube.com, gmail.com and 18 more of its own sites from its P-256 intermediate WE2 to an RSA chain. Sites on WE1, including chatgpt.com, fbi.gov and CISA's get.gov, did not move, and Google Trust Services was still issuing WE1 certificates on December 14, after the “about December 11” we gave. See “December 14: the re-run”." }
 headline: "The reports say curves."
 headline_em: "A third still lean on them."
 dek: >-
@@ -57,9 +58,9 @@ weeding:
     text: "The labs will not publish their methods, the NSA may require clearances for this kind of research, and Chrome has set a date anyway. Site owners are being asked to migrate away from a weakness they are not allowed to see."
 watch_intro: "Dates that will move our numbers, or explain them."
 watch:
-  - when: "About December 11"
+  - when: "Past its goal"
     title: "Google Trust Services stops its ECC chains"
-    text: "GTS aims to stop issuing from the chains behind WE1 and WE2. They carry 134 of our 145 top-site P-256 chains and 115 of the 128 federal ones. We will run the survey again after this date and publish the change."
+    text: "GTS set a goal of no more issuance from the chains behind WE1 and WE2 by the end of the week after December 3. On December 14 Google's own sites had left WE2, but WE1 certificates were still being issued that day. We will check again."
   - when: "No date given"
     title: "Mozilla's P-256 plan"
     text: "Mozilla says it is evaluating interim moves away from P-256 in the Web PKI and will coordinate with the affected certificate authorities before sharing a plan."
@@ -78,6 +79,8 @@ watch:
 # One URL per source; a source without a url renders as "link pending".
 sources:
   - { who: "DevOps Garden", what: "Our survey: per-site results, 2,322 rows for 2,311 domains; 11 federal domains are also in the top 1,000 (CSV). Columns include the negotiated key exchange, the post-quantum-only retry, the site key, any P-256 CA in the chain, and the root.", url: "/data/005-tls-survey.csv" }
+  - { who: "DevOps Garden", what: "The December 14 re-run: the same 2,322 rows, same columns (CSV). Made with scripts/tls-survey in the site's repository, which also compares two runs.", url: "/data/005-tls-survey-dec14.csv" }
+  - { who: "DevOps Garden", what: "The survey and comparison scripts, in the site's public repository.", url: "https://github.com/ops-gdn/site/tree/main/scripts/tls-survey" }
   - { who: "Anthropic", what: "Joint statement from Anthropic and OpenAI on recent advances in cryptography, Dec 5, 2026 (the same text is on openai.com).", url: "https://www.anthropic.com/news/joint-statement-cryptography" }
   - { who: "The New York Times", what: "Dec 7, 2026: the weakness concerns elliptic curves; Anthropic found it in October, OpenAI largely replicated it in November. The Times refused our requests (HTTP 403), so its reporting here is as summarised by Decrypt.", url: "https://www.nytimes.com/2026/12/07/us/politics/nsa-encryption-ai.html" }
   - { who: "Decrypt", what: "“Anthropic, OpenAI Found Flaw in Weaker Version of Elliptic Curve Cryptography: Report”, Dec 8, 2026 — summarises the Times, including the official on the NSA's legal authority.", url: "https://decrypt.co/384794/anthropic-openai-found-flaw-in-weaker-version-of-elliptic-curve-cryptography-report" }
@@ -216,6 +219,49 @@ ran at 19:37–19:38 UTC.
     count a certificate it could not read.
 - **The data.** Every row is in the [CSV](/data/005-tls-survey.csv).
 
+### December 14: the re-run
+
+On December 14, between 16:36 and 16:40 UTC, we asked the same 2,322 rows again with the same client and the same
+Mozilla root file, using [scripts in the site's repository](https://github.com/ops-gdn/site/tree/main/scripts/tls-survey)
+in place of the scratch scripts of December 8. Every row is in the [December 14 CSV](/data/005-tls-survey-dec14.csv).
+
+Our own network had changed. It now blocks advertising and analytics domains in DNS, even when we ask a public
+resolver, so 25 top sites that answered on December 8 did not answer, among them doubleclick.net and
+google-analytics.com; seven of them had been on Google's P-256 chains. So the comparison below counts only the sites
+whose chain verified in both runs.
+
+::: text-table
+
+| Verified in both runs | Top 1,000 sites (730) | Federal .gov (1,036) |
+|---|---|---|
+| Chain includes a P-256 CA key, Dec 8 → Dec 14 | 138 → 116 | 128 → 129 |
+| … of which through Google Trust Services WE1/WE2 | 127 → 106 | 115 → 121 |
+| Post-quantum key exchange | 467 → 476 | 588 → 590 |
+
+:::
+
+- **Google moved its own sites.** 21 top sites went from WE2 to Google's RSA root, GTS Root R1: among them
+  **google.com**, **youtube.com**, **gmail.com**, **blogspot.com** and **pki.goog**, Google Trust Services' own site.
+  Four more (apnews.com, perplexity.ai, nexusmods.com, attn.tv) left WE1 for Let's Encrypt's P-384 root, and
+  statuspage.io left Amazon's P-256 chain.
+- **Everyone else stayed on WE1, and some joined.** chatgpt.com, openai.com, fbi.gov, justice.gov and CISA's get.gov
+  and us-cert.gov still chain through WE1. Six Justice Department sites, including usdoj.gov and foia.gov, moved from
+  Cloudflare's own P-256 CA to WE1; ncpc.gov and three top sites moved to WE1 from RSA chains; recaptcha.net, a
+  Google domain, moved to WE2. That is why the federal count went up.
+- **Google Trust Services was still issuing from WE1.** We read the Certificate Transparency timestamps in every
+  WE1 and WE2 certificate served to us (226 hosts); they record when the certificate was logged, which the
+  certificate's own start date, set an hour earlier, does not. The newest WE2 certificate was logged on November 30.
+  19 WE1 certificates were logged on or after December 11 UTC, nine of them on or after December 12, the latest for
+  ndstudio.gov at 03:14 UTC on December 14, which was still Sunday evening, December 13, in California. GTS called the
+  end of that week a goal, not a deadline.
+- **Post-quantum key exchange moved a little.** Ten top sites gained it, including cisco.com and roblox.com, and one
+  lost it; four federal sites gained it and two lost it.
+- **Who stopped answering, apart from our filter.** Three top sites timed out (chinamobile.com, kwai.net,
+  inkuai.com). ssa.gov now answers on its bare name, with a chain OpenSSL cannot verify; on December 8 only
+  www.ssa.gov answered, and our method stops at the first name that answers. www.ssa.gov still verifies. On the
+  federal side, eight sites that verified on December 8 did not: five gave no answer, earthquake.gov's certificate
+  has expired, and nigc.gov and ssa.gov could not be verified.
+
 ## What happened next, side by side
 
 :::: vs
@@ -246,8 +292,8 @@ protects you whichever curve it turns out to be.
   whether you get it depends on the site.
 - **If you run a website:** check two things. Does your server offer X25519MLKEM768? It needs TLS 1.3 and a current
   TLS library. Does any certificate in your chain have a P-256 CA key? If you use Google Trust Services or a CDN that
-  issues through it, your next automatic renewal may move you to RSA without your doing anything. Check after
-  December 11.
+  issues through it, your next automatic renewal may move you to RSA without your doing anything. As of December
+  14, renewals through WE1 were still coming back on WE1, so check your chain rather than assume.
 - **If you run a .gov site:** you are more likely than a top site to have no post-quantum key exchange (39% on a
   256-bit curve alone, against 33%), though less likely to be on a P-256 chain (12% against 19%).
   The [CSV](/data/005-tls-survey.csv) has a row for every federal domain.
@@ -270,8 +316,8 @@ protects you whichever curve it turns out to be.
 
 ## What to watch
 
-- **Around December 11**, Google Trust Services stops issuing from the chains behind most of the P-256 results.
-  We will run the survey again and publish the change.
+- **Google Trust Services' WE1.** Its goal was to stop issuing from it by the end of the week after December 3; on
+  December 14 it still was. We will run the survey again.
 - **Mozilla's plan for P-256 in the Web PKI**, for which it has given no date.
 - **NIST's revised deprecation timeline.**
 - **Whether the NSA's proposals become rules**, and under whose authority.
